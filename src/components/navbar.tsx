@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, X, Terminal, LayoutDashboard, Cpu, Code2, FolderKanban } from "lucide-react";
+import { Menu, X, Terminal, User, Cpu, Code2, FolderKanban } from "lucide-react";
 
 const navLinks = [
   { href: "/projects", label: "Projects", icon: FolderKanban },
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/hardware-lab", label: "Hardware", icon: Cpu },
   { href: "/software-lab", label: "Software", icon: Code2 },
+  { href: "/#about", label: "About", icon: User },
   { href: "/terminal", label: "Terminal", icon: Terminal },
 ];
 

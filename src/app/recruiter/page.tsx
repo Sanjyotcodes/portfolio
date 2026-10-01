@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { skills } from "@/data/skills";
+import { leadership } from "@/data/profile";
+import { smallBuilds } from "@/data/small-builds";
 import type { Skill } from "@/data/types";
 import { PrintButton } from "@/components/print-button";
 import { categoryLabel, confirmed, contact, sortedProjects } from "@/lib/content";
@@ -13,7 +15,7 @@ export const metadata: Metadata = {
 const skillGroups: { key: Skill["category"]; label: string }[] = [
   { key: "hardware", label: "Hardware" },
   { key: "language", label: "Languages" },
-  { key: "software", label: "Software / ML" },
+  { key: "software", label: "Software & ML" },
   { key: "tool", label: "Tools" },
 ];
 
@@ -112,6 +114,21 @@ export default function RecruiterPage() {
               );
             })}
           </ol>
+          <p className="mt-4 text-sm text-text-muted">
+            <span className="font-medium text-text-primary">Smaller builds: </span>
+            {smallBuilds.map((b) => b.title.toLowerCase()).join(" · ")}
+          </p>
+        </section>
+
+        {/* Leadership */}
+        <section className="border-b border-border py-6" aria-labelledby="r-lead">
+          <h2 id="r-lead" className="text-sm font-semibold uppercase tracking-wider text-text-muted">
+            Leadership
+          </h2>
+          <div className="mt-3 text-sm">
+            <p className="font-semibold text-text-primary">{leadership.role}</p>
+            <p className="text-text-muted">{leadership.where}</p>
+          </div>
         </section>
 
         {/* Education */}

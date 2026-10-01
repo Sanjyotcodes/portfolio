@@ -1,23 +1,27 @@
-import { ArrowRight, Cpu, Code2, Wrench, Layers } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, BrainCircuit, Cpu, Layers, Mail } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
-import { deriveStats } from "@/lib/derive-stats";
-import { projects } from "@/data/projects";
+import { GitHubIcon, LinkedInIcon } from "@/components/icons";
+import { contact, sortedProjects } from "@/lib/content";
+import { leadership } from "@/data/profile";
+
+// What the work spans: described, never counted.
+const focus = [
+  { icon: Cpu, label: "Embedded systems", tone: "text-accent-primary" },
+  { icon: BrainCircuit, label: "Machine learning", tone: "text-accent-code" },
+  { icon: Layers, label: "Full-stack apps", tone: "text-accent-secondary" },
+];
 
 export default function Home() {
-  const stats = deriveStats();
-
-  // Top 4 projects by priority for preview
-  const featured = projects
-    .filter((p) => p.priority <= 4)
-    .sort((a, b) => a.priority - b.priority);
+  const selected = sortedProjects().slice(0, 4);
 
   return (
     <main id="main-content" className="flex flex-col">
       {/* Hero */}
       <section className="flex flex-1 flex-col items-center justify-center px-4 py-20 text-center sm:py-28">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-1.5 text-sm text-text-muted">
-          <span className="inline-block h-2 w-2 rounded-full bg-success animate-pulse" />
+          <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-success" aria-hidden="true" />
           Engineering OS v1.0
         </div>
 
@@ -26,45 +30,27 @@ export default function Home() {
           <span className="text-accent-primary">Deshpande</span>
         </h1>
 
-        <p className="mt-6 max-w-lg text-lg text-text-muted sm:text-xl">
-          Hardware by instinct. Software by intent.
-        </p>
+        <p className="mt-6 max-w-lg text-lg text-text-muted sm:text-xl">{contact.tagline}</p>
+        <p className="mt-3 max-w-md text-sm text-text-muted">{contact.role}</p>
 
-        <p className="mt-3 max-w-md text-sm text-text-muted">
-          Third-year ECE (AI/ML) · DES Pune University
-        </p>
+        <ul className="mt-10 flex flex-wrap justify-center gap-2" aria-label="Areas of work">
+          {focus.map(({ icon: Icon, label, tone }) => (
+            <li
+              key={label}
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-bg-surface px-4 py-2 text-sm text-text-primary"
+            >
+              <Icon className={`h-4 w-4 ${tone}`} aria-hidden="true" />
+              {label}
+            </li>
+          ))}
+        </ul>
 
-        {/* Derived stats */}
-        <div className="mt-12 grid grid-cols-4 gap-5 sm:gap-10">
-          <Stat
-            icon={<Cpu className="h-5 w-5 text-accent-primary" />}
-            label="Projects"
-            value={stats.totalProjects}
-          />
-          <Stat
-            icon={<Wrench className="h-5 w-5 text-accent-secondary" />}
-            label="Hardware"
-            value={stats.hardwareProjects}
-          />
-          <Stat
-            icon={<Code2 className="h-5 w-5 text-accent-code" />}
-            label="Software"
-            value={stats.softwareProjects}
-          />
-          <Stat
-            icon={<Layers className="h-5 w-5 text-accent-link" />}
-            label="Hybrid"
-            value={stats.hybridProjects}
-          />
-        </div>
-
-        {/* CTAs */}
-        <div className="mt-12 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <Link
             href="/projects"
             className="inline-flex items-center gap-2 rounded-lg bg-accent-primary px-6 py-3 text-sm font-semibold text-bg-deep transition-opacity hover:opacity-90"
           >
-            View Projects
+            View projects
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
@@ -76,46 +62,83 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Projects Preview */}
-      <section className="border-t border-border px-4 py-16 sm:px-6">
+      {/* Selected work */}
+      <section className="border-t border-border px-4 py-16 sm:px-6" aria-labelledby="selected">
         <div className="mx-auto max-w-6xl">
-          <h2 className="mb-8 text-center text-2xl font-bold text-text-primary sm:text-3xl">
-            Featured Projects
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {featured.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
-          <div className="mt-8 text-center">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+            <h2 id="selected" className="text-2xl font-bold text-text-primary sm:text-3xl">
+              Selected work
+            </h2>
             <Link
               href="/projects"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-link hover:underline"
             >
-              See all {stats.totalProjects} projects
+              All projects
               <ArrowRight className="h-4 w-4" />
             </Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {selected.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="scroll-mt-20 border-t border-border px-4 py-16 sm:px-6" aria-labelledby="about-h">
+        <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[160px_1fr] md:items-start">
+          <Image
+            src="/images/sanjyot.jpg"
+            alt="Sanjyot Deshpande"
+            width={400}
+            height={400}
+            sizes="160px"
+            className="h-40 w-40 rounded-xl border border-border object-cover"
+          />
+          <div className="max-w-2xl">
+            <h2 id="about-h" className="text-2xl font-bold text-text-primary sm:text-3xl">
+              About
+            </h2>
+            <p className="mt-4 leading-relaxed text-text-primary/90">
+              I&apos;m a third-year Electronics &amp; Computer Engineering student specialising in AI/ML at DES Pune
+              University. Most of what I build sits where hardware meets software: sensors feeding machine-learning
+              models, microcontrollers driven from phones and game controllers, and full-stack apps with an AI layer.
+            </p>
+
+            <div className="mt-6 rounded-xl border border-border bg-bg-surface p-5">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-text-muted">Leadership</p>
+              <p className="mt-1.5 font-semibold text-text-primary">{leadership.role}</p>
+              <p className="text-sm text-text-muted">{leadership.where}</p>
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href={`mailto:${contact.email}`}
+                className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-text-primary transition-colors hover:border-accent-primary hover:text-accent-primary"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" /> Email
+              </a>
+              <a
+                href={contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-text-primary transition-colors hover:border-accent-primary hover:text-accent-primary"
+              >
+                <LinkedInIcon /> LinkedIn
+              </a>
+              <a
+                href={contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-text-primary transition-colors hover:border-accent-primary hover:text-accent-primary"
+              >
+                <GitHubIcon /> GitHub
+              </a>
+            </div>
           </div>
         </div>
       </section>
     </main>
-  );
-}
-
-function Stat({
-  icon,
-  label,
-  value,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: number;
-}) {
-  return (
-    <div className="flex flex-col items-center gap-1">
-      {icon}
-      <span className="text-2xl font-bold text-text-primary">{value}</span>
-      <span className="text-xs text-text-muted">{label}</span>
-    </div>
   );
 }

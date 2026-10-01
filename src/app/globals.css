@@ -109,6 +109,30 @@ body {
 }
 
 /* ============================================
+   Code blocks (Shiki, highlighted at build time)
+   ============================================ */
+:root {
+  --shiki-foreground: #e6e6e6;
+  --shiki-background: #0d0d0d;
+  --shiki-token-keyword: #ef6c42;
+  --shiki-token-function: #f0b940;
+  --shiki-token-string: #2bbf9e;
+  --shiki-token-string-expression: #2bbf9e;
+  --shiki-token-constant: #f08c6a;
+  --shiki-token-parameter: #e6e6e6;
+  --shiki-token-comment: #9ca3af;
+  --shiki-token-punctuation: #9ca3af;
+  --shiki-token-link: #2bbf9e;
+}
+.code-block pre {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+/* ============================================
    Print — black on white, used by Recruiter Mode "Save as PDF"
    ============================================ */
 @media print {

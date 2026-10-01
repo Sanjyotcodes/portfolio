@@ -8,6 +8,8 @@ import { Badge } from "@/components/ui/badge";
 import { Pending } from "@/components/ui/pending";
 import { ProjectCard } from "@/components/project-card";
 import { SectionTabs } from "@/components/section-tabs";
+import { Figures, Flow, Snippet, Table } from "@/components/section-blocks";
+import { FootballRuleDemo } from "@/components/demos/football-rule";
 import { categoryLabel, confirmed, getProject, isPending, statusLabel } from "@/lib/content";
 import { relatedProjects } from "@/lib/graph";
 
@@ -142,7 +144,8 @@ export default async function ProjectPage({ params }: Params) {
 }
 
 function SectionBody({ section }: { section: ProjectSection }) {
-  if (isPending(section.content)) {
+  const hasBlocks = !!(section.flow || section.table || section.snippets?.length || section.media?.length || section.demo);
+  if (isPending(section.content) && !hasBlocks) {
     return (
       <div className="rounded-xl border border-dashed border-border p-8 text-center">
         <Pending label={`${section.title}: write-up in progress`} />
@@ -150,12 +153,34 @@ function SectionBody({ section }: { section: ProjectSection }) {
     );
   }
   return (
-    <div className="max-w-3xl space-y-4 leading-relaxed text-text-primary/90">
-      {section.content.split(/\n{2,}/).map((para, i) => (
-        <p key={i}>{para}</p>
-      ))}
+    <div className="space-y-6">
+      {!isPending(section.content) && (
+        <div className="max-w-3xl space-y-4 leading-relaxed text-text-primary/90">
+          {section.content.split(/\n{2,}/).map((para, i) =>
+            // A paragraph that is itself a placeholder becomes a "coming soon" pill.
+            isPending(para) ? (
+              <p key={i}>
+                <Pending label={pendingLabel(para)} />
+              </p>
+            ) : (
+              <p key={i}>{para}</p>
+            )
+          )}
+        </div>
+      )}
+      {section.flow && <Flow steps={section.flow} />}
+      {section.demo === "football-rule" && <FootballRuleDemo />}
+      {section.table && <Table table={section.table} />}
+      {section.media && <Figures media={section.media} />}
+      {section.snippets?.map((sn) => <Snippet key={sn.file + sn.code.slice(0, 20)} snippet={sn} />)}
     </div>
   );
+}
+
+/** "[PLACEHOLDER — NEED USER INPUT: Accuracy on real samples]" → "Accuracy on real samples: coming soon" */
+function pendingLabel(text: string): string {
+  const m = text.match(/:\s*([^\]]+)\]/);
+  return m ? `${m[1].trim()}: coming soon` : "Details coming soon";
 }
 
 /** Standalone debug section for projects without a dedicated "debug" tab. */
@@ -259,6 +284,8 @@ function SpecSheet({ project }: { project: Project }) {
           <dl className="divide-y divide-border">
             <SpecRow label="Language" value={sw.language} />
             <SpecRow label="Framework" value={sw.framework} />
+            <SpecRow label="Database" value={sw.database} />
+            <SpecRow label="AI" value={sw.ai} />
             <SpecRow label="ML model" value={sw.mlModel} />
             <SpecRow label="Features" value={sw.features} />
           </dl>

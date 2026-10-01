@@ -3,16 +3,10 @@ import { skills } from "@/data/skills";
 import { confirmed } from "@/lib/content";
 
 /**
- * All dashboard numbers are derived from the data files.
- * Never hardcode a count — add it here instead. Placeholders never count.
+ * Inventories (boards, parts, languages…) derived from the project data.
+ * The site deliberately shows no project counts: it presents selected work.
  */
 export function deriveStats() {
-  const byCategory = {
-    hardware: projects.filter((p) => p.category === "hardware").length,
-    hybrid: projects.filter((p) => p.category === "hybrid").length,
-    software: projects.filter((p) => p.category === "software").length,
-  };
-
   const boards = [...new Set(confirmed(projects.map((p) => p.hardware?.board ?? "")))].sort();
 
   const components = [
@@ -21,7 +15,9 @@ export function deriveStats() {
     ),
   ].sort();
 
-  const languages = [...new Set(confirmed(projects.map((p) => p.software?.language ?? "")))].sort();
+  const languages = [
+    ...new Set(confirmed(projects.flatMap((p) => [p.software?.language ?? ""].flat()))),
+  ].sort();
 
   const mlModels = [...new Set(confirmed(projects.map((p) => p.software?.mlModel ?? "")))].sort();
 
@@ -33,11 +29,6 @@ export function deriveStats() {
   const debugEntries = projects.reduce((sum, p) => sum + (p.debugLog?.length ?? 0), 0);
 
   return {
-    totalProjects: projects.length,
-    hardwareProjects: byCategory.hardware,
-    softwareProjects: byCategory.software,
-    hybridProjects: byCategory.hybrid,
-    byCategory,
     boards,
     components,
     languages,

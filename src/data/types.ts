@@ -33,8 +33,12 @@ export interface HardwareSpec {
 }
 
 export interface SoftwareSpec {
-  language: string;
+  /** One language or several (e.g. Python + Arduino C++). */
+  language: string | string[];
   framework?: string;
+  database?: string;
+  /** External AI service, e.g. "Google Gemini API". */
+  ai?: string;
   mlModel?: string;
   features?: string[];
 }
@@ -48,8 +52,34 @@ export interface ProjectLink {
 export interface ProjectSection {
   id: string;
   title: string;
+  /** Paragraphs separated by a blank line. */
   content: string;
   media?: MediaItem[];
+  /** A left-to-right pipeline, e.g. sensors → board → model. */
+  flow?: FlowStep[];
+  table?: DataTable;
+  snippets?: CodeSnippet[];
+  /** Interactive widget rendered under the text (see components/demos). */
+  demo?: "football-rule";
+}
+
+export interface FlowStep {
+  label: string;
+  detail?: string;
+}
+
+export interface DataTable {
+  caption: string;
+  columns: string[];
+  rows: string[][];
+}
+
+export interface CodeSnippet {
+  /** File name as it appears in the repo, e.g. "Seacure.ino". */
+  file: string;
+  lang: "cpp" | "python" | "java" | "typescript" | "javascript";
+  code: string;
+  note?: string;
 }
 
 export interface DebugEntry {
@@ -64,6 +94,20 @@ export interface MediaItem {
   src: string;
   alt: string;
   caption?: string;
+  /** Intrinsic pixel size — required for images and videos so the layout never jumps. */
+  width?: number;
+  height?: number;
+  /** Still frame shown before a video plays. */
+  poster?: string;
+  /** Optional smaller WebM copy of a video; browsers pick whichever they support. */
+  srcWebm?: string;
+}
+
+/** Small experiments listed in one line each, not full project pages. */
+export interface SmallBuild {
+  title: string;
+  detail: string;
+  kind: "hardware" | "software";
 }
 
 export interface TimelineEntry {

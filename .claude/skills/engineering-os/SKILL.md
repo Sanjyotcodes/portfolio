@@ -123,19 +123,12 @@ interface Skill {
 - Mobile (<768px): falls back to a vertical card list, sorted by priority
 - Connections derived from `project.connections[]` in data
 
-### Dashboard (`/dashboard`)
+### No project counts (decided 2026-10-02)
 
-All numbers **computed from project data files** at build time:
-
-- Total projects
-- Hardware projects count
-- Software projects count
-- Unique sensors/components used (union of all `hardware.sensors`)
-- Unique boards used
-- Languages/frameworks used
-- Debug entries total (sum of all `debugLog.length`)
-
-**Never hardcode a number. If a count can't be derived, don't show it.**
+The site presents selected work. Do not show how many projects exist anywhere
+(no totals, no "N projects", no per-category counts). The old `/dashboard` page
+was removed for this reason. Inventories (boards, parts, stack) may be listed,
+without totals.
 
 ### Plastic Detection Teardown (`/projects/plastic-detection`)
 
@@ -210,7 +203,7 @@ Every commit must pass:
 - ❌ Use stock photography or generic illustrations
 - ❌ Add blue-purple gradients, glassmorphism, neon glow, particle effects
 - ❌ Overstate skills ("expert in" → use "comfortable with" or "learning")
-- ❌ Hardcode dashboard numbers
+- ❌ Show project counts or totals
 - ❌ Add links without confirmed real URLs
 - ❌ Skip `alt` text on images
 - ❌ Use animation without purpose

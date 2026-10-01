@@ -175,15 +175,12 @@ Derived counts — total projects, sensors used, boards used, etc. **All numbers
 
 ```
 /                             → Landing page (hero + at-a-glance stats)
-/dashboard                    → Derived counts dashboard
 /projects                     → Project Galaxy (SVG graph / mobile cards)
 /projects/plastic-detection   → Flagship teardown (8 tabs)
 /projects/rc-car              → Build + Debug log
 /projects/football-injury     → Demo with sample data
 /projects/student-os          → Standard project page
-/projects/attendance-manager  → Standard project page
 /projects/line-follower       → Standard project page
-/projects/hardware-playground → Collection of experiments
 /hardware-lab                 → Hardware projects grouped
 /software-lab                 → Software/ML projects grouped
 /build-log                    → Chronological build entries
@@ -205,19 +202,19 @@ Derived counts — total projects, sensors used, boards used, etc. **All numbers
 | 4 | Data model | ✅ TypeScript types for projects, timeline, skills; data files | Phase 3 |
 | 5 | Shell + Recruiter | ✅ Site layout (nav, footer), Recruiter Mode toggle, `/recruiter` | Phase 4, Batch 1 |
 | 6 | Landing | ✅ Hero section, at-a-glance stats, project previews | Phase 5 |
-| 7 | Dashboard | ✅ Derived counters (projects, sensors, boards, etc.) | Phase 4 |
+| 7 | Dashboard | ❌ Removed 2026-10-02 — no project counts (selected-work framing) | — |
 | 8 | Case-study template | ✅ Reusable project page component | Phase 4 |
 | 9 | Galaxy | ✅ 2D SVG project graph + mobile card fallback | Phase 8 |
 | 10 | Hardware Lab | ✅ Hardware projects grouped page | Phase 8 |
 | 11 | Software Lab | ✅ Software/ML projects grouped page | Phase 8 |
 | 12 | Build Log | Chronological build entries page | Phase 4 |
-| 13 | Plastic teardown | 🟡 8-tab shell built, needs Batch 2 — Flagship interactive 8-tab page | Phase 8, Batch 2 |
-| 14 | Football demo | Interactive demo + sample data disclaimer | Phase 8, Batch 2 |
+| 13 | Plastic teardown | ✅ Content, photos, pin table, dataset, code excerpts in (still open: accuracy, how synthetic rows were made, dates, v1/v2 photo order) — Flagship interactive 8-tab page | Phase 8, Batch 2 |
+| 14 | Football demo | ✅ "Try it" tab (4-of-6 rule) + real dashboard screenshots — Interactive demo + sample data disclaimer | Phase 8, Batch 2 |
 | 15 | Timeline | Personal journey page | Batch 3 |
 | 16 | Terminal exit | ✅ Terminal-style resume easter egg | Phase 5 |
 | 17 | Real content | Replace all placeholders with actual data | Batches 2–3 |
-| 18 | Audit | A11y, performance, Lighthouse, link checks | Phase 17 |
-| 19 | SEO | Meta tags, Open Graph, sitemap.xml, robots.txt | Phase 18 |
+| 18 | Audit | 🟡 Lighthouse 93–100 on all four scores (home, flagship, recruiter) — final check after real content. A11y, performance, Lighthouse, link checks | Phase 17 |
+| 19 | SEO | ✅ Meta tags, Open Graph, sitemap.xml, robots.txt | Phase 18 |
 | 20 | Deploy | Final Vercel deployment | Phase 19, Batch 4 |
 
 ---
@@ -228,6 +225,18 @@ Derived counts — total projects, sensors used, boards used, etc. **All numbers
 - Unconfirmed values render as a "coming soon" pill (src/components/ui/pending.tsx); raw [PLACEHOLDER text never reaches the page.
 - Fonts are self-hosted (src/fonts) so builds never depend on Google Fonts.
 - Build Log (Phase 12) and Timeline (Phase 15) wait for real dates — every project date is still a placeholder.
+
+- Plastic Detection facts come from Sanjyot's notes + his public repo (Seacure.ino, Dashboard.pde, SEACURE_Plastic_1000.csv). His repo circuit diagram is not used on the site (board graphic has garbled pin labels); the pin table is built from the firmware instead.
+- Bench photo cropped to remove background monitor/laptop screens before publishing.
+
+- RC Car: stills taken from Sanjyot's PS5 video; one 11.5 s silent clip (MP4 + WebM, ~0.6 MB, loads only on play) shows the 5 cm ultrasonic stop. Phone-controller video not received yet.
+
+- 2026-10-02 · "Selected work, not all work" (Sanjyot's call): no project counts anywhere. Dashboard page removed; landing stats replaced by focus chips; lab inventories show no totals; derive-stats no longer computes project counts.
+- 5 full projects: Plastic Detection, Student OS AI, Football, RC Car, Line Follower. Hardware Playground items + Attendance Manager moved to one-line "Smaller builds" (data/small-builds.ts) on the Lab pages and Recruiter Mode.
+- Football facts come from running his repo (Streamlit app). The fit label is rule-based (≥4 of 6 checks), so model accuracy (GB 99.2%) is described as learning the rule, with the 87.3% always-fit baseline. His description mentioned distance/shots/goals/tackles; the code doesn't use them — site follows the code. Real player name/nationality blurred in the screenshot. "Try it" tab runs the 4-of-6 rule client-side, labelled demo / not medical advice.
+- Student OS AI and Attendance Manager repos are private (404 publicly), so no repo links on the site.
+- Line Follower: no photos or code exist; page uses a drawn top-view diagram and a sketch clearly labelled illustrative. No stock/generic photos used.
+- About section on landing: small photo + bio + "Founding President, Robo Club (2025–present)". Photo kept out of Recruiter Mode / print.
 
 ## INFORMATION STILL NEEDED
 

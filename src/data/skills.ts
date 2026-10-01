@@ -1,20 +1,27 @@
 import { Skill } from "./types";
 
-// Only skills confirmed in the brief or evidenced by a project.
-// Levels are provisional — Sanjyot to confirm/adjust in Batch 3.
+// Only skills Sanjyot stated or used in a project shown on this site.
+// Levels are provisional until he confirms them.
 export const skills: Skill[] = [
-  // Hardware (brief: "comfortable with Arduino, ESP32, sensors, soldering")
+  // Hardware (stated)
   { name: "Arduino", category: "hardware", level: "comfortable" },
   { name: "ESP32 / ESP8266", category: "hardware", level: "comfortable" },
   { name: "Sensors & Actuators", category: "hardware", level: "comfortable" },
   { name: "Soldering", category: "hardware", level: "comfortable" },
 
-  // Languages
+  // Languages (used in projects)
   { name: "Python", category: "language", level: "comfortable" },
+  { name: "C++ (Arduino)", category: "language", level: "comfortable" },
+  { name: "TypeScript", category: "language", level: "comfortable" },
 
-  // Software (evidenced by Plastic Detection + Football Injury)
-  { name: "Machine Learning (Random Forest)", category: "software", level: "comfortable" },
+  // Software & ML (used in projects)
+  { name: "scikit-learn (Random Forest, Gradient Boosting)", category: "software", level: "comfortable" },
+  { name: "Streamlit", category: "software", level: "comfortable" },
+  { name: "Next.js + React", category: "software", level: "comfortable" },
+  { name: "Express", category: "software", level: "comfortable" },
+  { name: "PostgreSQL", category: "software", level: "comfortable" },
+  { name: "Google Gemini API", category: "software", level: "comfortable" },
 
-  // Tools (brief: beginner with web tooling)
+  // Tools (stated: still learning)
   { name: "Git", category: "tool", level: "learning" },
 ];

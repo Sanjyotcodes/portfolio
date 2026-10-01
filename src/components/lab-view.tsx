@@ -1,6 +1,6 @@
 import { PageHeader } from "@/components/page-header";
 import { ProjectCard } from "@/components/project-card";
-import type { Project } from "@/data/types";
+import type { Project, SmallBuild } from "@/data/types";
 
 export function LabView({
   path,
@@ -11,6 +11,7 @@ export function LabView({
   inventory,
   accent,
   lab,
+  smallBuilds = [],
 }: {
   path: string;
   title: string;
@@ -20,6 +21,7 @@ export function LabView({
   inventory: string[];
   accent: string;
   lab: "hardware" | "software";
+  smallBuilds?: SmallBuild[];
 }) {
   return (
     <main id="main-content" className="flex flex-col">
@@ -35,7 +37,6 @@ export function LabView({
             <aside className="self-start rounded-xl border border-border bg-bg-surface p-5 lg:sticky lg:top-20">
               <h2 className="flex items-baseline justify-between font-mono text-xs uppercase tracking-wider text-text-muted">
                 {inventoryTitle}
-                <span className="tabular-nums text-text-primary">{inventory.length}</span>
               </h2>
               <ul className="mt-4 space-y-1.5 font-mono text-sm text-text-primary">
                 {inventory.map((item) => (
@@ -47,6 +48,22 @@ export function LabView({
             </aside>
           )}
         </div>
+
+        {smallBuilds.length > 0 && (
+          <section className="mx-auto mt-14 max-w-6xl" aria-labelledby="small-builds">
+            <h2 id="small-builds" className="text-lg font-semibold text-text-primary">
+              Smaller builds
+            </h2>
+            <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              {smallBuilds.map((b) => (
+                <li key={b.title} className="border-l-2 border-border pl-4">
+                  <p className="text-sm font-medium text-text-primary">{b.title}</p>
+                  <p className="text-sm text-text-muted">{b.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </main>
   );

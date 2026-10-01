@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LabView } from "@/components/lab-view";
 import { projectsForLab } from "@/lib/content";
 import { deriveStats } from "@/lib/derive-stats";
+import { smallBuilds } from "@/data/small-builds";
 
 export const metadata: Metadata = {
   title: "Hardware Lab | Sanjyot Deshpande",
@@ -19,6 +20,7 @@ export default function HardwareLabPage() {
       inventoryTitle="Parts bin"
       inventory={[...boards, ...components]}
       lab="hardware"
+      smallBuilds={smallBuilds.filter((b) => b.kind === "hardware")}
       accent="text-accent-primary"
     />
   );

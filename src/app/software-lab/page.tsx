@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LabView } from "@/components/lab-view";
 import { projectsForLab } from "@/lib/content";
 import { deriveStats } from "@/lib/derive-stats";
+import { smallBuilds } from "@/data/small-builds";
 
 export const metadata: Metadata = {
   title: "Software Lab | Sanjyot Deshpande",
@@ -19,6 +20,7 @@ export default function SoftwareLabPage() {
       inventoryTitle="Stack"
       inventory={[...languages, ...mlModels]}
       lab="software"
+      smallBuilds={smallBuilds.filter((b) => b.kind === "software")}
       accent="text-accent-secondary"
     />
   );
