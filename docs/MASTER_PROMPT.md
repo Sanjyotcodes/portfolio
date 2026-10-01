@@ -1,0 +1,261 @@
+# MASTER PROMPT — Sanjyot Deshpande // Engineering OS Portfolio
+
+> Last updated: 2026-10-01 (Phase 0 Discovery complete)
+
+---
+
+## WHO
+
+**Sanjyot Deshpande** — third-year Electronics & Computer Engineering student (AI/ML specialization), DES Pune University, Pune, India.
+
+- Comfortable with hardware (Arduino, ESP32, sensors, soldering) and Python
+- Beginner with web tooling (Git, Vercel, terminal)
+- Wants brief, very simple step-by-step guidance — no extra guide documents
+
+### Contact (confirmed, real URLs only)
+
+- Email: sanjyot.deshpande2006@gmail.com
+- LinkedIn: https://www.linkedin.com/in/sanjyot-deshpande-86a69730a/
+- GitHub: https://github.com/Sanjyotcodes
+
+### Tagline
+
+**"Hardware by instinct. Software by intent."**
+
+### Photo
+
+- Casual photo saved at `docs/sanjyot-photo.jpg` (event photo, suit)
+- Formal photo to be provided later — swap when available
+
+---
+
+## GOAL
+
+Build an interactive engineering portfolio / digital CV styled as an **"engineering operating system"**. It should make recruiters think *"this person actually builds things"*. It must stay professional, fast, accessible, and honest.
+
+---
+
+## STACK
+
+| Layer | Tech |
+|-------|------|
+| Framework | Next.js 14+ (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Animation | Framer Motion |
+| Icons | Lucide React |
+| Code highlighting | Shiki |
+| Content | MDX |
+| Hosting | Vercel (free tier) |
+| Domain | sanjyot.vercel.app |
+
+No Three.js unless clearly justified.
+
+---
+
+## DESIGN — "Soldering Iron" Palette
+
+| Token | Hex | Purpose |
+|-------|-----|---------|
+| `bg-deep` | `#121212` | Page background |
+| `bg-surface` | `#1e1e1e` | Cards, panels |
+| `bg-elevated` | `#2a2a2a` | Hover states, popups |
+| `text-primary` | `#f0f0f0` | Body text |
+| `text-muted` | `#9ca3af` | Secondary text |
+| `accent-primary` | `#ef6c42` | Main accent — coral-orange (solder glow) |
+| `accent-secondary` | `#2bbf9e` | Software/ML elements — vivid teal |
+| `accent-code` | `#f0b940` | Code blocks, terminal prompts — bright amber |
+| `accent-link` | `#f08c6a` | Links — soft coral |
+| `border` | `#3a3a3a` | Dividers, borders |
+| `success` | `#4ade80` | Working/success states |
+| `danger` | `#ef4444` | Debug/error highlights |
+
+**Anti-patterns:** No blue-purple gradients, no glassmorphism, no neon glow, no particles, no blobs, no stock art.
+
+---
+
+## PROJECTS (7 total, priority order)
+
+### 1. Plastic Detection / Sensor Fusion ★ FLAGSHIP
+
+- **Hardware:** Arduino Mega, 4x TCRT5000 (IR reflective), HC-SR04 (ultrasonic), TCS34725 (color sensor)
+- **ML:** Random Forest classifier
+- **Treatment:** Full interactive teardown with 8 tabs: Problem → Architecture → Hardware → Data → ML → Build → Code → Debug
+- **Status:** Details needed in Batch 2 (wiring, accuracy, photos, repo link, debug stories)
+
+### 2. Remote Controlled Car
+
+- **Hardware:** ESP32/ESP8266, L298N motor driver, 4 BO motors
+- **Treatment:** Build + Debug log showing real problems and fixes
+- **Status:** Details needed in Batch 2 (exact components, problems hit, photos, repo link)
+
+### 3. Football Player Injury Early Warning System
+
+- **Stack:** Python/ML
+- **Treatment:** Interactive demo with clearly labelled "Demo / sample inputs" — NOT medical advice
+- **Status:** Details needed in Batch 2 (model, features, dataset, accuracy, repo link)
+
+### 4. Student OS AI
+
+- **Stack:** [PLACEHOLDER — NEED USER INPUT on tech stack]
+- **Description:** Student assistant app — notes storage, attendance marking & tracking, Google API integration for AI insights on attendance/notes patterns, plus student utility features
+- **Treatment:** Standard project page
+- **Status:** Details needed in Batch 2
+
+### 5. Attendance Manager
+
+- **Stack:** [PLACEHOLDER — NEED USER INPUT]
+- **Description:** [PLACEHOLDER — NEED USER INPUT — is this separate from Student OS AI or a sub-feature?]
+- **Treatment:** Standard project page
+- **Status:** Details needed in Batch 2
+
+### 6. Line Follower
+
+- **Category:** Hardware/Robotics
+- **Treatment:** Standard project page
+- **Status:** Details needed in Batch 2
+
+### 7. Hardware Playground
+
+- **Description:** Collection of small sensor experiments
+- **Treatment:** Collection page (multiple mini-entries)
+- **Status:** Details needed in Batch 2
+
+---
+
+## KEY FEATURES
+
+### Recruiter Mode (`/recruiter`)
+
+Clean, fast, single-page view for hiring managers. No fluff — skills, projects, contact. Accessible via URL or toggle in nav.
+
+### Project Galaxy
+
+2D SVG graph/constellation showing how projects connect (shared components, skills, evolution). Falls back to cards on mobile.
+
+### Hardware Lab
+
+Page grouping all hardware projects with component lists and photos.
+
+### Software Lab
+
+Page grouping all software/ML projects.
+
+### Build Log
+
+Chronological timeline of what was built and when — honest entries, not curated highlights.
+
+### Timeline
+
+Sanjyot's journey — college, first project, hackathons, team work.
+
+### Terminal Resume Exit
+
+Easter egg: terminal-style session that "outputs" resume data as if from a CLI.
+
+### Dashboard
+
+Derived counts — total projects, sensors used, boards used, etc. **All numbers computed from the data files, never hardcoded.**
+
+---
+
+## HARD RULES
+
+1. **Never invent metrics, dates, awards, links, results, or counts.** Use `[PLACEHOLDER — NEED USER INPUT]` for anything not confirmed.
+2. **Links appear only when real URLs are provided.**
+3. **Do not overstate expertise.** Sanjyot is a student, not a senior engineer.
+4. **Avoid generic AI-portfolio design:** no gradients, blobs, neon, glassmorphism, stock art, particles.
+5. **Every animation needs a purpose.** Respect `prefers-reduced-motion`.
+6. **Performance, mobile, and accessibility are mandatory.** Target Lighthouse 90+ across all categories.
+7. **Dashboard numbers are derived from project data**, never hardcoded.
+
+---
+
+## SITEMAP
+
+```
+/                             → Landing page (hero + at-a-glance stats)
+/dashboard                    → Derived counts dashboard
+/projects                     → Project Galaxy (SVG graph / mobile cards)
+/projects/plastic-detection   → Flagship teardown (8 tabs)
+/projects/rc-car              → Build + Debug log
+/projects/football-injury     → Demo with sample data
+/projects/student-os          → Standard project page
+/projects/attendance-manager  → Standard project page
+/projects/line-follower       → Standard project page
+/projects/hardware-playground → Collection of experiments
+/hardware-lab                 → Hardware projects grouped
+/software-lab                 → Software/ML projects grouped
+/build-log                    → Chronological build entries
+/timeline                     → Personal journey
+/recruiter                    → Recruiter Mode (clean, fast, one-page)
+/terminal                     → Terminal-style resume easter egg
+```
+
+---
+
+## BUILD SEQUENCE (21 Phases)
+
+| # | Phase | What happens | Needs |
+|---|-------|-------------|-------|
+| 0 | Discovery | ✅ COMPLETE — brief confirmed, Batch 1 locked | — |
+| 1 | Setup | Next.js scaffold, Git init, ESLint, Tailwind, deploy blank to Vercel | Node.js on machine |
+| 2 | Design plan | Spacing/type scale, color tokens, component inventory | — |
+| 3 | Design system | Tailwind config, base components (Button, Card, Section, Badge) | Phase 2 |
+| 4 | Data model | TypeScript types for projects, timeline, skills; data files | Phase 3 |
+| 5 | Shell + Recruiter | Site layout (nav, footer), Recruiter Mode toggle, `/recruiter` | Phase 4, Batch 1 |
+| 6 | Landing | Hero section, at-a-glance stats, project previews | Phase 5 |
+| 7 | Dashboard | Derived counters (projects, sensors, boards, etc.) | Phase 4 |
+| 8 | Case-study template | Reusable project page component | Phase 4 |
+| 9 | Galaxy | 2D SVG project graph + mobile card fallback | Phase 8 |
+| 10 | Hardware Lab | Hardware projects grouped page | Phase 8 |
+| 11 | Software Lab | Software/ML projects grouped page | Phase 8 |
+| 12 | Build Log | Chronological build entries page | Phase 4 |
+| 13 | Plastic teardown | Flagship interactive 8-tab page | Phase 8, Batch 2 |
+| 14 | Football demo | Interactive demo + sample data disclaimer | Phase 8, Batch 2 |
+| 15 | Timeline | Personal journey page | Batch 3 |
+| 16 | Terminal exit | Terminal-style resume easter egg | Phase 5 |
+| 17 | Real content | Replace all placeholders with actual data | Batches 2–3 |
+| 18 | Audit | A11y, performance, Lighthouse, link checks | Phase 17 |
+| 19 | SEO | Meta tags, Open Graph, sitemap.xml, robots.txt | Phase 18 |
+| 20 | Deploy | Final Vercel deployment | Phase 19, Batch 4 |
+
+---
+
+## INFORMATION STILL NEEDED
+
+### Batch 2 — For project pages (Phases 8–14)
+
+For each project: what it does, what problem it solves, tech stack, components used, code repo link, photos, what went wrong during the build, any numbers (accuracy, data size).
+
+Special attention:
+- **Plastic Detection:** wiring diagram, training data details, RF accuracy, build photos, debug stories
+- **RC Car:** exact boards, motor specs, WiFi/control problems, photos
+- **Football Injury:** ML model, features, dataset (real or synthetic), accuracy
+- **Student OS AI:** full tech stack, features list, screenshots, repo link
+- **Attendance Manager:** clarify if separate from Student OS AI
+- **Line Follower:** description, photo, repo link
+- **Hardware Playground:** list of experiments
+
+### Batch 3 — For timeline and about (Phases 15–16)
+
+- Timeline events: college start, first project date, hackathons, team work
+- About-me text: interests beyond engineering
+- Resume PDF (if download link desired)
+
+### Batch 4 — For deploy (Phase 20)
+
+- GitHub repo created and linked
+- Vercel account connected
+- Google Analytics ID (optional)
+- Any real external links
+
+---
+
+## WORKING STYLE
+
+- Work in phases. After each step: what changed, what to open in browser, what's needed next.
+- Run lint, type-check, and build after each working step.
+- Commit to Git after each working step.
+- Ask for information in small batches only.
+- Explain terms a beginner might not know.
