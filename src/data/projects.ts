@@ -10,7 +10,7 @@ export const projects: Project[] = [
     status: "complete",
     priority: 1,
     startDate: "[PLACEHOLDER — NEED USER INPUT]",
-    tags: ["arduino", "random-forest", "sensors", "python", "sensor-fusion"],
+    tags: ["arduino", "sensors", "python", "machine-learning", "random-forest", "sensor-fusion"],
     hardware: {
       board: "Arduino Mega 2560",
       sensors: ["TCRT5000 (IR reflective) ×4", "HC-SR04 (ultrasonic)", "TCS34725 (color)"],
@@ -39,12 +39,12 @@ export const projects: Project[] = [
       },
       {
         id: "data",
-        title: "Data Collection",
+        title: "Data",
         content: "[PLACEHOLDER — NEED USER INPUT: how was training data gathered?]",
       },
       {
         id: "ml",
-        title: "ML Model",
+        title: "ML",
         content: "[PLACEHOLDER — NEED USER INPUT: model details, accuracy]",
       },
       {
@@ -59,12 +59,12 @@ export const projects: Project[] = [
       },
       {
         id: "debug",
-        title: "Debug Log",
+        title: "Debug",
         content: "[PLACEHOLDER — NEED USER INPUT: what went wrong?]",
       },
     ],
     debugLog: [],
-    connections: ["line-follower", "hardware-playground"],
+    connections: [],
   },
   {
     slug: "rc-car",
@@ -91,7 +91,7 @@ export const projects: Project[] = [
       },
     ],
     debugLog: [],
-    connections: ["hardware-playground"],
+    connections: [],
   },
   {
     slug: "football-injury",
@@ -126,7 +126,7 @@ export const projects: Project[] = [
     status: "complete",
     priority: 4,
     startDate: "[PLACEHOLDER — NEED USER INPUT]",
-    tags: ["[PLACEHOLDER — NEED USER INPUT on tech stack]"],
+    tags: ["attendance-tracking", "google-api", "ai-insights", "[PLACEHOLDER — NEED USER INPUT on tech stack]"],
     software: {
       language: "[PLACEHOLDER — NEED USER INPUT]",
       features: [
@@ -145,7 +145,7 @@ export const projects: Project[] = [
         content: "[PLACEHOLDER — NEED USER INPUT]",
       },
     ],
-    connections: ["attendance-manager"],
+    connections: [],
   },
   {
     slug: "attendance-manager",
@@ -156,7 +156,7 @@ export const projects: Project[] = [
     status: "complete",
     priority: 5,
     startDate: "[PLACEHOLDER — NEED USER INPUT]",
-    tags: ["[PLACEHOLDER — NEED USER INPUT on tech stack]"],
+    tags: ["attendance-tracking", "mobile-web-app", "[PLACEHOLDER — NEED USER INPUT on tech stack]"],
     software: {
       language: "[PLACEHOLDER — NEED USER INPUT]",
     },
@@ -168,7 +168,7 @@ export const projects: Project[] = [
         content: "[PLACEHOLDER — NEED USER INPUT]",
       },
     ],
-    connections: ["student-os"],
+    connections: [],
   },
   {
     slug: "line-follower",
@@ -191,7 +191,7 @@ export const projects: Project[] = [
         content: "[PLACEHOLDER — NEED USER INPUT]",
       },
     ],
-    connections: ["plastic-detection", "hardware-playground"],
+    connections: [],
   },
   {
     slug: "hardware-playground",
@@ -210,6 +210,6 @@ export const projects: Project[] = [
         content: "[PLACEHOLDER — NEED USER INPUT: list of experiments]",
       },
     ],
-    connections: ["plastic-detection", "rc-car", "line-follower"],
+    connections: [],
   },
 ];

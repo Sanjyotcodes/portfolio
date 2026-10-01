@@ -1,6 +1,6 @@
 # MASTER PROMPT — Sanjyot Deshpande // Engineering OS Portfolio
 
-> Last updated: 2026-10-01 (Phase 0 Discovery complete)
+> Last updated: 2026-10-01 (Phases 0–12 + 16 built; content pending Batch 2)
 
 ---
 
@@ -199,28 +199,35 @@ Derived counts — total projects, sensors used, boards used, etc. **All numbers
 | # | Phase | What happens | Needs |
 |---|-------|-------------|-------|
 | 0 | Discovery | ✅ COMPLETE — brief confirmed, Batch 1 locked | — |
-| 1 | Setup | Next.js scaffold, Git init, ESLint, Tailwind, deploy blank to Vercel | Node.js on machine |
-| 2 | Design plan | Spacing/type scale, color tokens, component inventory | — |
-| 3 | Design system | Tailwind config, base components (Button, Card, Section, Badge) | Phase 2 |
-| 4 | Data model | TypeScript types for projects, timeline, skills; data files | Phase 3 |
-| 5 | Shell + Recruiter | Site layout (nav, footer), Recruiter Mode toggle, `/recruiter` | Phase 4, Batch 1 |
-| 6 | Landing | Hero section, at-a-glance stats, project previews | Phase 5 |
-| 7 | Dashboard | Derived counters (projects, sensors, boards, etc.) | Phase 4 |
-| 8 | Case-study template | Reusable project page component | Phase 4 |
-| 9 | Galaxy | 2D SVG project graph + mobile card fallback | Phase 8 |
-| 10 | Hardware Lab | Hardware projects grouped page | Phase 8 |
-| 11 | Software Lab | Software/ML projects grouped page | Phase 8 |
+| 1 | Setup | ✅ Next.js scaffold, Git init, ESLint, Tailwind, deploy blank to Vercel | Node.js on machine |
+| 2 | Design plan | ✅ Spacing/type scale, color tokens, component inventory | — |
+| 3 | Design system | ✅ Tailwind config, base components (Button, Card, Section, Badge) | Phase 2 |
+| 4 | Data model | ✅ TypeScript types for projects, timeline, skills; data files | Phase 3 |
+| 5 | Shell + Recruiter | ✅ Site layout (nav, footer), Recruiter Mode toggle, `/recruiter` | Phase 4, Batch 1 |
+| 6 | Landing | ✅ Hero section, at-a-glance stats, project previews | Phase 5 |
+| 7 | Dashboard | ✅ Derived counters (projects, sensors, boards, etc.) | Phase 4 |
+| 8 | Case-study template | ✅ Reusable project page component | Phase 4 |
+| 9 | Galaxy | ✅ 2D SVG project graph + mobile card fallback | Phase 8 |
+| 10 | Hardware Lab | ✅ Hardware projects grouped page | Phase 8 |
+| 11 | Software Lab | ✅ Software/ML projects grouped page | Phase 8 |
 | 12 | Build Log | Chronological build entries page | Phase 4 |
-| 13 | Plastic teardown | Flagship interactive 8-tab page | Phase 8, Batch 2 |
+| 13 | Plastic teardown | 🟡 8-tab shell built, needs Batch 2 — Flagship interactive 8-tab page | Phase 8, Batch 2 |
 | 14 | Football demo | Interactive demo + sample data disclaimer | Phase 8, Batch 2 |
 | 15 | Timeline | Personal journey page | Batch 3 |
-| 16 | Terminal exit | Terminal-style resume easter egg | Phase 5 |
+| 16 | Terminal exit | ✅ Terminal-style resume easter egg | Phase 5 |
 | 17 | Real content | Replace all placeholders with actual data | Batches 2–3 |
 | 18 | Audit | A11y, performance, Lighthouse, link checks | Phase 17 |
 | 19 | SEO | Meta tags, Open Graph, sitemap.xml, robots.txt | Phase 18 |
 | 20 | Deploy | Final Vercel deployment | Phase 19, Batch 4 |
 
 ---
+
+## DECISIONS LOG
+
+- Galaxy links are derived from shared confirmed tags/parts (src/lib/graph.ts), not hand-written guesses. `connections[]` stays available for links Sanjyot confirms.
+- Unconfirmed values render as a "coming soon" pill (src/components/ui/pending.tsx); raw [PLACEHOLDER text never reaches the page.
+- Fonts are self-hosted (src/fonts) so builds never depend on Google Fonts.
+- Build Log (Phase 12) and Timeline (Phase 15) wait for real dates — every project date is still a placeholder.
 
 ## INFORMATION STILL NEEDED
 

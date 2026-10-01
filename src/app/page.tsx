@@ -1,8 +1,6 @@
-import { ArrowRight, Cpu, Code2, Wrench, Mail, Layers } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/icons";
+import { ArrowRight, Cpu, Code2, Wrench, Layers } from "lucide-react";
 import Link from "next/link";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { ProjectCard } from "@/components/project-card";
 import { deriveStats } from "@/lib/derive-stats";
 import { projects } from "@/data/projects";
 
@@ -15,7 +13,7 @@ export default function Home() {
     .sort((a, b) => a.priority - b.priority);
 
   return (
-    <main id="main-content" className="flex flex-col min-h-screen">
+    <main id="main-content" className="flex flex-col">
       {/* Hero */}
       <section className="flex flex-1 flex-col items-center justify-center px-4 py-20 text-center sm:py-28">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-1.5 text-sm text-text-muted">
@@ -86,69 +84,20 @@ export default function Home() {
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {featured.map((project) => (
-              <Card key={project.slug} hover>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <h3 className="font-semibold text-text-primary">
-                      {project.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-text-muted line-clamp-2">
-                      {project.tagline}
-                    </p>
-                  </div>
-                  <Badge variant={project.category}>{project.category}</Badge>
-                </div>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {project.tags
-                    .filter((t) => !t.startsWith("[PLACEHOLDER"))
-                    .slice(0, 4)
-                    .map((tag) => (
-                      <Badge key={tag} variant="default">
-                        {tag}
-                      </Badge>
-                    ))}
-                </div>
-              </Card>
+              <ProjectCard key={project.slug} project={project} />
             ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-link hover:underline"
+            >
+              See all {stats.totalProjects} projects
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="border-t border-border px-4 py-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 sm:flex-row sm:justify-between">
-          <p className="text-sm text-text-muted">
-            © {new Date().getFullYear()} Sanjyot Deshpande
-          </p>
-          <div className="flex items-center gap-4">
-            <a
-              href="mailto:sanjyot.deshpande2006@gmail.com"
-              className="text-text-muted transition-colors hover:text-accent-primary"
-              aria-label="Email"
-            >
-              <Mail className="h-4 w-4" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/sanjyot-deshpande-86a69730a/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-text-muted transition-colors hover:text-accent-primary"
-              aria-label="LinkedIn"
-            >
-              <LinkedInIcon />
-            </a>
-            <a
-              href="https://github.com/Sanjyotcodes"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-text-muted transition-colors hover:text-accent-primary"
-              aria-label="GitHub"
-            >
-              <GitHubIcon />
-            </a>
-          </div>
-        </div>
-      </footer>
     </main>
   );
 }

@@ -4,7 +4,7 @@
    ENGINEERING OS — "Soldering Iron" palette
    ============================================ */
 
-@theme inline {
+@theme {
   /* Background */
   --color-bg-deep: #121212;
   --color-bg-surface: #1e1e1e;
@@ -106,4 +106,31 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-border-hover);
+}
+
+/* ============================================
+   Print — black on white, used by Recruiter Mode "Save as PDF"
+   ============================================ */
+@media print {
+  :root {
+    --color-bg-deep: #ffffff;
+    --color-bg-surface: #ffffff;
+    --color-bg-elevated: #ffffff;
+    --color-text-primary: #111111;
+    --color-text-muted: #444444;
+    --color-border: #cccccc;
+    --color-accent-primary: #b8441f;
+    --color-accent-secondary: #1b7a64;
+    --color-accent-code: #8a5a00;
+    --color-accent-link: #b8441f;
+  }
+  body {
+    background: #ffffff;
+  }
+  .skip-to-content {
+    display: none;
+  }
+  @page {
+    margin: 14mm;
+  }
 }

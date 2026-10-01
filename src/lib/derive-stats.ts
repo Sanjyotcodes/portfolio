@@ -1,53 +1,49 @@
 import { projects } from "@/data/projects";
 import { skills } from "@/data/skills";
+import { confirmed } from "@/lib/content";
 
 /**
  * All dashboard numbers are derived from the data files.
- * Never hardcode a count — add it here instead.
+ * Never hardcode a count — add it here instead. Placeholders never count.
  */
 export function deriveStats() {
-  const totalProjects = projects.length;
+  const byCategory = {
+    hardware: projects.filter((p) => p.category === "hardware").length,
+    hybrid: projects.filter((p) => p.category === "hybrid").length,
+    software: projects.filter((p) => p.category === "software").length,
+  };
 
-  // Exact category counts — these always sum to totalProjects.
-  const hardwareProjects = projects.filter((p) => p.category === "hardware").length;
-  const softwareProjects = projects.filter((p) => p.category === "software").length;
-  const hybridProjects = projects.filter((p) => p.category === "hybrid").length;
+  const boards = [...new Set(confirmed(projects.map((p) => p.hardware?.board ?? "")))].sort();
 
-  const uniqueSensors = new Set(
-    projects.flatMap((p) => p.hardware?.sensors ?? [])
-  );
+  const components = [
+    ...new Set(
+      projects.flatMap((p) => confirmed([...(p.hardware?.sensors ?? []), ...(p.hardware?.actuators ?? [])]))
+    ),
+  ].sort();
 
-  const uniqueBoards = new Set(
-    projects
-      .map((p) => p.hardware?.board)
-      .filter((b): b is string => !!b && !b.startsWith("[PLACEHOLDER"))
-  );
+  const languages = [...new Set(confirmed(projects.map((p) => p.software?.language ?? "")))].sort();
 
-  const uniqueLanguages = new Set(
-    projects
-      .map((p) => p.software?.language)
-      .filter((l): l is string => !!l && !l.startsWith("[PLACEHOLDER"))
-  );
+  const mlModels = [...new Set(confirmed(projects.map((p) => p.software?.mlModel ?? "")))].sort();
 
-  const totalDebugEntries = projects.reduce(
-    (sum, p) => sum + (p.debugLog?.length ?? 0),
-    0
-  );
+  // Tag frequency, most-used first
+  const tagCounts = new Map<string, number>();
+  for (const p of projects) for (const t of confirmed(p.tags)) tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
+  const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 
-  const totalTags = new Set(
-    projects.flatMap((p) => p.tags.filter((t) => !t.startsWith("[PLACEHOLDER")))
-  );
+  const debugEntries = projects.reduce((sum, p) => sum + (p.debugLog?.length ?? 0), 0);
 
   return {
-    totalProjects,
-    hardwareProjects,
-    softwareProjects,
-    hybridProjects,
-    uniqueSensors: uniqueSensors.size,
-    uniqueBoards: uniqueBoards.size,
-    uniqueLanguages: uniqueLanguages.size,
-    totalDebugEntries,
-    totalTags: totalTags.size,
+    totalProjects: projects.length,
+    hardwareProjects: byCategory.hardware,
+    softwareProjects: byCategory.software,
+    hybridProjects: byCategory.hybrid,
+    byCategory,
+    boards,
+    components,
+    languages,
+    mlModels,
+    tags,
+    debugEntries,
     totalSkills: skills.length,
   };
 }

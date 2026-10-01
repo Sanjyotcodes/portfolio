@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X, Terminal, LayoutDashboard, Cpu, Code2, FolderKanban } from "lucide-react";
 
@@ -14,10 +15,12 @@ const navLinks = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   return (
     <nav
-      className="sticky top-0 z-50 border-b border-border bg-bg-deep/80 backdrop-blur-md"
+      className="sticky top-0 z-50 print:hidden border-b border-border bg-bg-deep/80 backdrop-blur-md"
       aria-label="Main navigation"
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
@@ -38,7 +41,10 @@ export function Navbar() {
             <Link
               key={href}
               href={href}
-              className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm text-text-muted transition-colors hover:bg-bg-elevated hover:text-text-primary"
+              aria-current={isActive(href) ? "page" : undefined}
+              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm transition-colors hover:bg-bg-elevated hover:text-text-primary ${
+                isActive(href) ? "bg-bg-elevated text-text-primary" : "text-text-muted"
+              }`}
             >
               <Icon className="h-3.5 w-3.5" />
               {label}
@@ -71,7 +77,10 @@ export function Navbar() {
               key={href}
               href={href}
               onClick={() => setOpen(false)}
-              className="flex items-center gap-2 rounded-md px-3 py-2.5 text-sm text-text-muted transition-colors hover:bg-bg-elevated hover:text-text-primary"
+              aria-current={isActive(href) ? "page" : undefined}
+              className={`flex items-center gap-2 rounded-md px-3 py-2.5 text-sm transition-colors hover:bg-bg-elevated hover:text-text-primary ${
+                isActive(href) ? "bg-bg-elevated text-text-primary" : "text-text-muted"
+              }`}
             >
               <Icon className="h-4 w-4" />
               {label}
