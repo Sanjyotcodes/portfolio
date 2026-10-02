@@ -15,26 +15,26 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#121212",
+          background: "#eff2f5",
           padding: 72,
-          color: "#f0f0f0",
-          borderLeft: "16px solid #ef6c42",
+          color: "#15202c",
+          borderLeft: "16px solid #0e5c46",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", fontSize: 30, color: "#9ca3af" }}>
-          <div style={{ width: 16, height: 16, borderRadius: 8, background: "#ef6c42", marginRight: 16 }} />
-          sanjyot.os
+        <div style={{ display: "flex", alignItems: "center", fontSize: 30, color: "#546173" }}>
+          <div style={{ width: 16, height: 16, borderRadius: 8, background: "#0e5c46", marginRight: 16 }} />
+          sanjyot.vercel.app
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 92, fontWeight: 700, letterSpacing: -2 }}>
-            Sanjyot&nbsp;<span style={{ color: "#ef6c42" }}>Deshpande</span>
+            Sanjyot&nbsp;Deshpande
           </div>
-          <div style={{ display: "flex", fontSize: 40, color: "#9ca3af", marginTop: 20 }}>
+          <div style={{ display: "flex", fontSize: 40, color: "#546173", marginTop: 20 }}>
             Hardware by instinct. Software by intent.
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 28, color: "#2bbf9e" }}>
-          ECE (AI/ML) · DES Pune University · Engineering portfolio
+        <div style={{ display: "flex", fontSize: 28, color: "#2453a6" }}>
+          Embedded systems, robotics, IoT and machine learning
         </div>
       </div>
     ),

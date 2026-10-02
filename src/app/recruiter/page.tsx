@@ -5,7 +5,7 @@ import { leadership } from "@/data/profile";
 import { smallBuilds } from "@/data/small-builds";
 import type { Skill } from "@/data/types";
 import { PrintButton } from "@/components/print-button";
-import { categoryLabel, confirmed, contact, sortedProjects } from "@/lib/content";
+import { categoryLabel, contact, sortedProjects } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Recruiter Mode | Sanjyot Deshpande",
@@ -35,8 +35,7 @@ export default function RecruiterPage() {
         <header className="border-b border-border pb-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="font-mono text-xs text-accent-code print:hidden">~/recruiter</p>
-              <h1 className="mt-1 text-3xl font-bold tracking-tight text-text-primary">{contact.name}</h1>
+                            <h1 className="text-3xl font-bold tracking-tight text-text-primary">{contact.name}</h1>
               <p className="mt-1 text-text-muted">{contact.role}</p>
               <p className="mt-2 font-medium text-accent-primary">{contact.tagline}</p>
             </div>
@@ -63,7 +62,7 @@ export default function RecruiterPage() {
 
         {/* Skills */}
         <section className="border-b border-border py-6" aria-labelledby="r-skills">
-          <h2 id="r-skills" className="text-sm font-semibold uppercase tracking-wider text-text-muted">
+          <h2 id="r-skills" className="text-base font-semibold text-text-primary">
             Skills
           </h2>
           <dl className="mt-3 space-y-2 text-sm">
@@ -90,12 +89,11 @@ export default function RecruiterPage() {
 
         {/* Projects */}
         <section className="border-b border-border py-6" aria-labelledby="r-projects">
-          <h2 id="r-projects" className="text-sm font-semibold uppercase tracking-wider text-text-muted">
+          <h2 id="r-projects" className="text-base font-semibold text-text-primary">
             Projects
           </h2>
           <ol className="mt-3 space-y-4">
             {projects.map((p) => {
-              const tags = confirmed(p.tags);
               return (
                 <li key={p.slug} className="break-inside-avoid">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3">
@@ -107,22 +105,34 @@ export default function RecruiterPage() {
                     <span className="text-xs text-text-muted">{categoryLabel[p.category]}</span>
                   </div>
                   <p className="mt-0.5 text-sm text-text-muted">{p.tagline}</p>
-                  {tags.length > 0 && (
-                    <p className="mt-1 font-mono text-xs text-accent-secondary">{tags.join(" · ")}</p>
-                  )}
+                  <p className="mt-1 text-xs font-medium text-accent-primary">{p.domains.join(", ")}</p>
                 </li>
               );
             })}
           </ol>
           <p className="mt-4 text-sm text-text-muted">
-            <span className="font-medium text-text-primary">Smaller builds: </span>
-            {smallBuilds.map((b) => b.title.toLowerCase()).join(" · ")}
+            <span className="font-medium text-text-primary">Also built: </span>
+            {smallBuilds.map((b, i) => (
+              <span key={b.title}>
+                {b.url ? (
+                  <>
+                    <a href={b.url} className="text-accent-link hover:underline">
+                      {b.title}
+                    </a>{" "}
+                    (live: {b.url.replace(/^https?:\/\//, "")})
+                  </>
+                ) : (
+                  b.title
+                )}
+                {i < smallBuilds.length - 1 ? "; " : "."}
+              </span>
+            ))}
           </p>
         </section>
 
         {/* Leadership */}
         <section className="border-b border-border py-6" aria-labelledby="r-lead">
-          <h2 id="r-lead" className="text-sm font-semibold uppercase tracking-wider text-text-muted">
+          <h2 id="r-lead" className="text-base font-semibold text-text-primary">
             Leadership
           </h2>
           <div className="mt-3 text-sm">
@@ -133,7 +143,7 @@ export default function RecruiterPage() {
 
         {/* Education */}
         <section className="py-6" aria-labelledby="r-edu">
-          <h2 id="r-edu" className="text-sm font-semibold uppercase tracking-wider text-text-muted">
+          <h2 id="r-edu" className="text-base font-semibold text-text-primary">
             Education
           </h2>
           <div className="mt-3 text-sm">

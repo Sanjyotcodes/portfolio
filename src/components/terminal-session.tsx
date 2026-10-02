@@ -67,7 +67,7 @@ export function TerminalSession({ steps }: { steps: TermStep[] }) {
   const visible = done ? steps : steps.slice(0, step + 1);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-[#0d0d0d] shadow-2xl shadow-black/40">
+    <div className="dark-scope overflow-hidden rounded-xl border border-border bg-bg-deep shadow-xl shadow-black/15">
       {/* Title bar */}
       <div className="flex items-center justify-between border-b border-border bg-bg-surface px-4 py-2.5">
         <div className="flex gap-1.5" aria-hidden="true">
@@ -75,7 +75,7 @@ export function TerminalSession({ steps }: { steps: TermStep[] }) {
           <span className="h-3 w-3 rounded-full bg-accent-code/80" />
           <span className="h-3 w-3 rounded-full bg-success/80" />
         </div>
-        <p className="font-mono text-xs text-text-muted">sanjyot@engineering-os: ~</p>
+        <p className="font-mono text-xs text-text-muted">sanjyot@portfolio: ~</p>
         {!done ? (
           <button
             type="button"

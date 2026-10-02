@@ -53,26 +53,26 @@ No Three.js unless clearly justified.
 
 ---
 
-## DESIGN — "Soldering Iron" Palette
+## DESIGN — "Drafting paper" (2026-10-02, replaces Soldering Iron)
+
+Sanjyot asked for simple, aesthetic, easy to read and formal; orange/white read as generic.
 
 | Token | Hex | Purpose |
 |-------|-----|---------|
-| `bg-deep` | `#121212` | Page background |
-| `bg-surface` | `#1e1e1e` | Cards, panels |
-| `bg-elevated` | `#2a2a2a` | Hover states, popups |
-| `text-primary` | `#f0f0f0` | Body text |
-| `text-muted` | `#9ca3af` | Secondary text |
-| `accent-primary` | `#ef6c42` | Main accent — coral-orange (solder glow) |
-| `accent-secondary` | `#2bbf9e` | Software/ML elements — vivid teal |
-| `accent-code` | `#f0b940` | Code blocks, terminal prompts — bright amber |
-| `accent-link` | `#f08c6a` | Links — soft coral |
-| `border` | `#3a3a3a` | Dividers, borders |
-| `success` | `#4ade80` | Working/success states |
-| `danger` | `#ef4444` | Debug/error highlights |
+| `bg-deep` | `#eff2f5` | Page — cool drafting vellum (deliberately not cream) |
+| `bg-surface` | `#ffffff` | Cards, panels |
+| `bg-elevated` | `#e4e9ee` | Chips, hover |
+| `text-primary` | `#15202c` | Navy ink |
+| `text-muted` | `#546173` | Secondary text |
+| `accent-primary` | `#0e5c46` | PCB solder-mask green — hardware, primary actions |
+| `accent-secondary` | `#2453a6` | Schematic blue — software |
+| `accent-code` | `#3b4757` | Graphite — hybrid, small technical marks |
+| `border` | `#d3dae2` | Lines |
 
-**Anti-patterns:** No blue-purple gradients, no glassmorphism, no neon glow, no particles, no blobs, no stock art.
-
----
+Type: IBM Plex Sans + IBM Plex Mono (self-hosted in src/fonts). Dark islands (terminal, code) use `.dark-scope`.
+Bold element: the Project Board (/projects) — a real-looking PCB with chips, copper traces, signal pulses.
+Motion: pixel intro on home (skills → name, once per session), cursor-reactive dot field in hero, rotating "I build…" line, card spotlight on hover. All respect reduced motion.
+No "sanjyot.os" logo, no "Engineering OS" badge, no ~/path eyebrows, no all-caps labels outside the PCB silkscreen.
 
 ## PROJECTS (7 total, priority order)
 
@@ -237,6 +237,14 @@ Derived counts — total projects, sensors used, boards used, etc. **All numbers
 - Student OS AI and Attendance Manager repos are private (404 publicly), so no repo links on the site.
 - Line Follower: no photos or code exist; page uses a drawn top-view diagram and a sketch clearly labelled illustrative. No stock/generic photos used.
 - About section on landing: small photo + bio + "Founding President, Robo Club (2025–present)". Photo kept out of Recruiter Mode / print.
+
+- 2026-10-02 · Redesign: new palette/type above; logo removed (Home link added to nav); Project Galaxy → Project Board (PCB); cards show professional fields (`domains`) instead of parts/tags; projects linked by shared fields; copy frames projects as highlights of a wider body of work; smaller builds renamed formally with a field label.
+
+- 2026-10-02 · "Remote Controlled Car" renamed **Reverse Collision Lockout System** (slug reverse-collision-lockout; /projects/rc-car 308-redirects). Framed as a scaled vehicle-safety prototype for locking out reverse gear. Priority 2; Student OS moved to 4.
+- 2026-10-02 · Full-stack removed from focus (Sanjyot: not his strength): intro has 4 stages (embedded, robotics, IoT, ML); "I build" line, copy and metadata updated; web-stack items removed from skills (Student OS page still lists its real stack). Focus areas: embedded systems, robotics, IoT, machine learning, hardware.
+- VLSI placeholder: reserved dashed footprint on the Project Board + "In progress" note on Hardware Lab + About line + "VLSI design (learning)" skill. Both placeholders disappear automatically once any project has a domain containing "VLSI" — add VLSI projects with category "hardware" and domains like ["VLSI & Digital Design", ...].
+
+- 2026-10-02 · Attendance Manager → "Attendance Console" (the live app's own name), live at https://sanjyot-attendence.netlify.app (Netlify). Linked from home "Also built", Projects "More builds", Software Lab and Recruiter Mode. Kept as a smaller build; could become a full project page if screenshots are provided (the workspace can't reach netlify.app to capture them).
 
 ## INFORMATION STILL NEEDED
 

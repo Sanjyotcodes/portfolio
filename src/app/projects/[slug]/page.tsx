@@ -19,7 +19,7 @@ export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export const dynamicParams = false;
+// Unknown slugs fall through to notFound() below.
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
@@ -45,13 +45,13 @@ export default async function ProjectPage({ params }: Params) {
         <div className="mx-auto max-w-6xl">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-1.5 font-mono text-xs text-text-muted hover:text-accent-primary"
+            className="inline-flex items-center gap-1.5 text-sm text-text-muted hover:text-accent-primary"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> ~/projects
+            <ArrowLeft className="h-3.5 w-3.5" /> All projects
           </Link>
 
           <div className="mt-6 flex flex-wrap items-center gap-2">
-            {project.priority === 1 && <Badge variant="hardware">Flagship</Badge>}
+            {project.priority === 1 && <Badge variant="hardware">Flagship project</Badge>}
             <Badge variant={project.category}>{categoryLabel[project.category]}</Badge>
             <Badge variant="status">{statusLabel[project.status]}</Badge>
           </div>
@@ -60,6 +60,13 @@ export default async function ProjectPage({ params }: Params) {
             {project.title}
           </h1>
           <p className="mt-3 max-w-2xl text-lg text-text-muted">{project.tagline}</p>
+          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Fields">
+            {project.domains.map((d) => (
+              <li key={d} className="rounded-md bg-bg-elevated px-2 py-0.5 text-xs font-medium text-text-primary">
+                {d}
+              </li>
+            ))}
+          </ul>
 
           {links.length > 0 && (
             <div className="mt-6 flex flex-wrap gap-3">
@@ -128,8 +135,8 @@ export default async function ProjectPage({ params }: Params) {
               {related.map(({ project: p, shared }) => (
                 <div key={p.slug} className="flex flex-col gap-2">
                   {shared.length > 0 && (
-                    <p className="font-mono text-xs text-text-muted">
-                      shares: <span className="text-accent-code">{shared.join(", ")}</span>
+                    <p className="text-xs text-text-muted">
+                      Shared field: <span className="font-medium text-text-primary">{shared.join(", ")}</span>
                     </p>
                   )}
                   <ProjectCard project={p} />
@@ -243,7 +250,7 @@ function SpecRow({ label, value }: { label: string; value?: string | string[] })
 
   return (
     <div className="py-3">
-      <dt className="font-mono text-[11px] uppercase tracking-wider text-text-muted">{label}</dt>
+      <dt className="text-xs text-text-muted">{label}</dt>
       <dd className="mt-1 text-sm text-text-primary">
         {real.length > 0 ? (
           <ul className="space-y-0.5">
@@ -262,13 +269,11 @@ function SpecRow({ label, value }: { label: string; value?: string | string[] })
 function SpecSheet({ project }: { project: Project }) {
   const hw = project.hardware;
   const sw = project.software;
-  const tags = confirmed(project.tags);
-
   return (
     <div className="rounded-xl border border-border bg-bg-surface p-5">
       {hw && (
         <>
-          <h2 className="font-mono text-xs text-accent-primary">{"// hardware"}</h2>
+          <h2 className="text-sm font-semibold text-accent-primary">Hardware</h2>
           <dl className="divide-y divide-border">
             <SpecRow label="Board" value={hw.board} />
             <SpecRow label="Sensors" value={hw.sensors} />
@@ -280,7 +285,7 @@ function SpecSheet({ project }: { project: Project }) {
       )}
       {sw && (
         <div className={hw ? "mt-5 border-t border-border pt-5" : ""}>
-          <h2 className="font-mono text-xs text-accent-secondary">{"// software"}</h2>
+          <h2 className="text-sm font-semibold text-accent-secondary">Software</h2>
           <dl className="divide-y divide-border">
             <SpecRow label="Language" value={sw.language} />
             <SpecRow label="Framework" value={sw.framework} />
@@ -292,13 +297,6 @@ function SpecSheet({ project }: { project: Project }) {
         </div>
       )}
       {!hw && !sw && <Pending label="Specs coming soon" />}
-      {tags.length > 0 && (
-        <div className="mt-5 flex flex-wrap gap-1.5 border-t border-border pt-5">
-          {tags.map((t) => (
-            <Badge key={t}>{t}</Badge>
-          ))}
-        </div>
-      )}
     </div>
   );
 }

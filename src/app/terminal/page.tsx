@@ -54,7 +54,7 @@ function buildSession(): TermStep[] {
 export default function TerminalPage() {
   return (
     <main id="main-content" className="flex flex-col">
-      <PageHeader path="terminal" title="Resume, in a terminal" intro="Same resume, different interface. Every line below is printed from the site's project and skill data." />
+      <PageHeader title="Resume, in a terminal" intro="Same resume, different interface. Every line below is printed from the site's project and skill data." />
       <div className="px-4 pb-16 sm:px-6">
         <div className="mx-auto max-w-3xl">
           <TerminalSession steps={buildSession()} />

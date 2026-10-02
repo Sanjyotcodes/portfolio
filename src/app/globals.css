@@ -1,40 +1,59 @@
 @import "tailwindcss";
 
 /* ============================================
-   ENGINEERING OS — "Soldering Iron" palette
+   "Drafting paper" palette
+   Cool vellum background, navy ink, PCB solder-mask green for hardware
+   and primary actions, schematic blue for software.
    ============================================ */
 
 @theme {
-  /* Background */
-  --color-bg-deep: #121212;
-  --color-bg-surface: #1e1e1e;
-  --color-bg-elevated: #2a2a2a;
+  /* Surfaces */
+  --color-bg-deep: #eff2f5; /* page: drafting vellum */
+  --color-bg-surface: #ffffff; /* cards, panels */
+  --color-bg-elevated: #e4e9ee; /* hover, inputs */
 
-  /* Text */
-  --color-text-primary: #f0f0f0;
-  --color-text-muted: #9ca3af;
+  /* Ink */
+  --color-text-primary: #15202c;
+  --color-text-muted: #546173;
 
-  /* Accent */
-  --color-accent-primary: #ef6c42;
-  --color-accent-secondary: #2bbf9e;
-  --color-accent-code: #f0b940;
-  --color-accent-link: #f08c6a;
+  /* Accents */
+  --color-accent-primary: #0e5c46; /* PCB green: hardware, primary actions */
+  --color-accent-secondary: #2453a6; /* schematic blue: software */
+  --color-accent-code: #3b4757; /* graphite: both, small technical marks */
+  --color-accent-link: #0e5c46;
 
-  /* Borders */
-  --color-border: #3a3a3a;
-  --color-border-hover: #555555;
+  /* Lines */
+  --color-border: #d3dae2;
+  --color-border-hover: #a9b4c1;
 
   /* Status */
-  --color-success: #4ade80;
-  --color-danger: #ef4444;
+  --color-success: #11673d;
+  --color-danger: #b42318;
 
-  /* Fonts */
-  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), "Fira Code", "JetBrains Mono", monospace;
+  /* Type */
+  --font-sans: var(--font-plex-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+/* Dark islands (terminal window, circuit board): same token names, dark values. */
+.dark-scope {
+  --color-bg-deep: #0f141a;
+  --color-bg-surface: #161c24;
+  --color-bg-elevated: #1f2731;
+  --color-text-primary: #e6eaef;
+  --color-text-muted: #98a4b3;
+  --color-accent-primary: #63d1a5;
+  --color-accent-secondary: #93b6f5;
+  --color-accent-code: #e2c27d;
+  --color-accent-link: #93b6f5;
+  --color-border: #2a3440;
+  --color-border-hover: #3c4856;
+  --color-success: #63d1a5;
+  --color-danger: #ff8f8f;
 }
 
 /* ============================================
-   Base styles
+   Base
    ============================================ */
 
 html {
@@ -45,7 +64,9 @@ html {
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -60,7 +81,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Skip to content — accessibility */
 .skip-to-content {
   position: absolute;
   top: -100%;
@@ -68,7 +88,7 @@ body {
   z-index: 100;
   padding: 0.5rem 1rem;
   background: var(--color-accent-primary);
-  color: var(--color-bg-deep);
+  color: #fff;
   font-weight: 600;
   border-radius: 0 0 0.5rem 0.5rem;
   transition: top 0.2s;
@@ -77,52 +97,53 @@ body {
   top: 0;
 }
 
-/* Focus ring — visible on keyboard, hidden on mouse */
 :focus-visible {
-  outline: 2px solid var(--color-accent-primary);
+  outline: 2px solid var(--color-accent-secondary);
   outline-offset: 2px;
 }
-
 :focus:not(:focus-visible) {
   outline: none;
 }
 
-/* Selection */
 ::selection {
-  background-color: var(--color-accent-primary);
-  color: var(--color-bg-deep);
+  background-color: #cfe3da;
+  color: var(--color-text-primary);
 }
 
-/* Scrollbar (subtle) */
-::-webkit-scrollbar {
-  width: 6px;
+/* ============================================
+   Intro overlay (home page)
+   Shown by default so the hero never flashes first; hidden before paint
+   for returning visitors, reduced motion, or no JavaScript.
+   A CSS failsafe removes it after 7 s even if scripts fail.
+   ============================================ */
+.intro-overlay {
+  animation: intro-failsafe 0s linear 7s forwards;
 }
-::-webkit-scrollbar-track {
-  background: var(--color-bg-deep);
+html[data-intro="skip"] .intro-overlay {
+  display: none;
 }
-::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-border-hover);
+@keyframes intro-failsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 /* ============================================
    Code blocks (Shiki, highlighted at build time)
    ============================================ */
 :root {
-  --shiki-foreground: #e6e6e6;
-  --shiki-background: #0d0d0d;
-  --shiki-token-keyword: #ef6c42;
-  --shiki-token-function: #f0b940;
-  --shiki-token-string: #2bbf9e;
-  --shiki-token-string-expression: #2bbf9e;
-  --shiki-token-constant: #f08c6a;
-  --shiki-token-parameter: #e6e6e6;
-  --shiki-token-comment: #9ca3af;
-  --shiki-token-punctuation: #9ca3af;
-  --shiki-token-link: #2bbf9e;
+  --shiki-foreground: #e6eaef;
+  --shiki-background: #111821;
+  --shiki-token-keyword: #6fcfa6;
+  --shiki-token-function: #93b6f5;
+  --shiki-token-string: #e2c27d;
+  --shiki-token-string-expression: #e2c27d;
+  --shiki-token-constant: #f0a3b4;
+  --shiki-token-parameter: #e6eaef;
+  --shiki-token-comment: #8693a3;
+  --shiki-token-punctuation: #a3aebb;
+  --shiki-token-link: #93b6f5;
 }
 .code-block pre {
   overflow-x: auto;
@@ -133,7 +154,7 @@ body {
 }
 
 /* ============================================
-   Print — black on white, used by Recruiter Mode "Save as PDF"
+   Print — Recruiter Mode "Save as PDF"
    ============================================ */
 @media print {
   :root {
@@ -143,10 +164,10 @@ body {
     --color-text-primary: #111111;
     --color-text-muted: #444444;
     --color-border: #cccccc;
-    --color-accent-primary: #b8441f;
-    --color-accent-secondary: #1b7a64;
-    --color-accent-code: #8a5a00;
-    --color-accent-link: #b8441f;
+    --color-accent-primary: #0e5c46;
+    --color-accent-secondary: #2453a6;
+    --color-accent-code: #333333;
+    --color-accent-link: #0e5c46;
   }
   body {
     background: #ffffff;

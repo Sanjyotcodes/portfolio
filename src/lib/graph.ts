@@ -1,27 +1,17 @@
 import { projects } from "@/data/projects";
 import type { Project } from "@/data/types";
-import { confirmed, getProject } from "@/lib/content";
+import { getProject } from "@/lib/content";
 
 export interface Edge {
   from: string;
   to: string;
-  /** Why these two are linked — the shared tags/parts, never a guess. */
+  /** Why these two are linked: the fields they share. */
   shared: string[];
 }
 
-/** Everything confirmed about a project that another project could share. */
-function traits(p: Project): Set<string> {
-  return new Set(
-    confirmed([
-      ...p.tags,
-      ...(p.hardware ? [p.hardware.board, ...p.hardware.sensors, ...(p.hardware.actuators ?? [])] : []),
-    ]).map((t) => t.toLowerCase())
-  );
-}
-
 /**
- * Edges come from overlapping confirmed traits, plus any explicit `connections`
- * written into the data. Each pair appears once.
+ * Two projects are linked when they share a field (e.g. both "Embedded Systems"),
+ * plus any explicit `connections` written into the data. Each pair appears once.
  */
 export function projectEdges(): Edge[] {
   const edges = new Map<string, Edge>();
@@ -31,8 +21,7 @@ export function projectEdges(): Edge[] {
     for (let j = i + 1; j < projects.length; j++) {
       const a = projects[i];
       const b = projects[j];
-      const tb = traits(b);
-      const shared = [...traits(a)].filter((t) => tb.has(t));
+      const shared = a.domains.filter((d) => b.domains.includes(d));
       if (shared.length) edges.set(key(a.slug, b.slug), { from: a.slug, to: b.slug, shared });
     }
   }
@@ -52,4 +41,11 @@ export function relatedProjects(slug: string): { project: Project; shared: strin
     .filter((e) => e.from === slug || e.to === slug)
     .map((e) => ({ project: getProject(e.from === slug ? e.to : e.from)!, shared: e.shared }))
     .sort((a, b) => b.shared.length - a.shared.length || a.project.priority - b.project.priority);
+}
+
+/** Every field used across projects, most common first. */
+export function allDomains(): string[] {
+  const count = new Map<string, number>();
+  for (const p of projects) for (const d of p.domains) count.set(d, (count.get(d) ?? 0) + 1);
+  return [...count.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([d]) => d);
 }

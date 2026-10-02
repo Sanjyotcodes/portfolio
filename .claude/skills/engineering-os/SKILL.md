@@ -114,7 +114,7 @@ interface Skill {
 - Page loads in under 1 second
 - Print-friendly (CSS `@media print`)
 
-### Project Galaxy (`/projects`)
+### Project Board (`/projects`, formerly Project Galaxy)
 
 - Desktop: 2D SVG graph — each project is a node, connections are edges
 - Nodes positioned by category (hardware left, software right, hybrid center)
@@ -204,6 +204,8 @@ Every commit must pass:
 - ❌ Add blue-purple gradients, glassmorphism, neon glow, particle effects
 - ❌ Overstate skills ("expert in" → use "comfortable with" or "learning")
 - ❌ Show project counts or totals
+- ❌ Show raw part names/kebab tags on cards — use the project's `domains` (fields)
+- ❌ Re-add the sanjyot.os logo or Engineering OS badge
 - ❌ Add links without confirmed real URLs
 - ❌ Skip `alt` text on images
 - ❌ Use animation without purpose

@@ -54,11 +54,10 @@ export function SectionTabs({ items }: { items: TabItem[] }) {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(i)}
               onKeyDown={onKeyDown}
-              className={`relative shrink-0 whitespace-nowrap px-3 py-2.5 font-mono text-xs transition-colors sm:text-sm ${
-                selected ? "text-accent-primary" : "text-text-muted hover:text-text-primary"
+              className={`relative shrink-0 whitespace-nowrap px-3 py-2.5 text-sm transition-colors ${
+                selected ? "font-medium text-text-primary" : "text-text-muted hover:text-text-primary"
               }`}
             >
-              <span className="mr-1 text-text-muted">{String(i + 1).padStart(2, "0")}</span>
               {item.title}
               {selected && (
                 <span className="absolute inset-x-2 -bottom-px h-0.5 bg-accent-primary" aria-hidden="true" />

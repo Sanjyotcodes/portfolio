@@ -13,13 +13,11 @@ export default function SoftwareLabPage() {
   const { languages, mlModels } = deriveStats();
   return (
     <LabView
-      path="software-lab"
       title="Software Lab"
-      intro="Machine learning models and apps, including the software side of the hardware projects."
+      intro="Machine learning and applied AI, including the software side of the hardware projects."
       projects={projectsForLab("software")}
-      inventoryTitle="Stack"
+      inventoryTitle="Languages and models"
       inventory={[...languages, ...mlModels]}
-      lab="software"
       smallBuilds={smallBuilds.filter((b) => b.kind === "software")}
       accent="text-accent-secondary"
     />

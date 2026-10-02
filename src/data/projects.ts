@@ -3,6 +3,8 @@ import { Project } from "./types";
 export const projects: Project[] = [
   {
     slug: "plastic-detection",
+    short: "SEACURE",
+    domains: ["Embedded Systems", "Sensor Fusion", "Machine Learning", "Applied AI", "Data Visualisation"],
     title: "Plastic Detection — Sensor Fusion",
     tagline:
       "SEACURE: a low-cost prototype that identifies plastic waste from IR, ultrasonic and colour readings instead of a camera.",
@@ -178,82 +180,84 @@ export const projects: Project[] = [
     connections: [],
   },
   {
-    slug: "rc-car",
-    title: "Remote Controlled Car",
+    slug: "reverse-collision-lockout",
+    short: "Reverse Lockout",
+    domains: ["Automotive Safety", "Collision Avoidance", "Embedded Systems", "Robotics", "IoT"],
+    title: "Reverse Collision Lockout System",
     tagline:
-      "ESP32 car driven from a phone over Wi-Fi, then upgraded to a PS5 controller with an ultrasonic safety stop.",
+      "Scaled vehicle prototype that refuses to move while an obstacle is inside a safety distance: a proof of concept for locking out reverse gear in real cars.",
     category: "hardware",
     status: "complete",
-    priority: 4,
+    priority: 2,
     startDate: "[PLACEHOLDER — NEED USER INPUT]",
-    tags: ["esp32", "l298n", "bo-motors", "wifi", "ps5-controller", "ultrasonic", "safety-stop"],
+    tags: ["esp32", "l298n", "wifi", "ps5-controller", "ultrasonic"],
     hardware: {
       board: "ESP32",
       sensors: ["Ultrasonic distance sensor (v2)"],
-      actuators: ["L298N motor driver", "BO motors ×4"],
+      actuators: ["L298N motor driver", "DC gear motors ×4"],
       communication: "Wi-Fi to a phone (v1) · PS5 controller (v2)",
     },
     links: [],
     sections: [
       {
-        id: "overview",
-        title: "Overview",
+        id: "concept",
+        title: "Concept",
         content:
-          "A four-wheel car built on an ESP32, made in two stages. The first version was driven from a phone over Wi-Fi. The second swapped the phone for a PS5 controller and added an ultrasonic sensor that stops the car from moving when something is too close.",
+          "When a driver reverses or parks, it's easy to misjudge what's behind the car. This prototype tests a simple safeguard: if an obstacle is closer than a set safety distance, the vehicle ignores the throttle, so it can't move into the obstacle until the path is clear. In a full-size car, the same check would lock out reverse gear.\n\n" +
+          "The idea was built and tested on a scaled-down four-wheel vehicle running on an ESP32, in two versions.",
         media: [
           {
             type: "image",
-            src: "/images/rc-car/ps5-controller.jpg",
-            alt: "A hand holding a white PS5 DualSense controller in the foreground; the four-wheeled car, with yellow wheels, a battery pack and wiring on top, sits on a tiled floor behind it.",
-            caption: "Version 2: the car with its PS5 controller.",
+            src: "/images/reverse-lockout/ps5-controller.jpg",
+            alt: "A hand holding a white PS5 DualSense controller in the foreground; the four-wheeled test vehicle, with yellow wheels, a battery pack and wiring on top, sits on a tiled floor behind it.",
+            caption: "The scaled test vehicle and its PS5 controller (version 2).",
             width: 848,
             height: 478,
           },
         ],
       },
       {
-        id: "phone",
-        title: "v1 · Phone control",
+        id: "wireless",
+        title: "v1 · Wireless control",
         content:
-          "The first version used a simple web controller on a phone. The phone connects to the ESP32 over Wi-Fi using the board's IP address, and the controller shows forward, back, left and right buttons. Each press drives the car wirelessly.\n\n" +
+          "The first version proved out wireless driving. A simple web controller on a phone connects to the ESP32 over Wi-Fi using the board's IP address, with forward, back, left and right controls.\n\n" +
           "[PLACEHOLDER — NEED USER INPUT: Phone-controller video stills]",
       },
       {
-        id: "ps5",
-        title: "v2 · PS5 + safety stop",
+        id: "lockout",
+        title: "v2 · Safety lockout",
         content:
-          "The upgraded version is driven with a PS5 controller and has an ultrasonic sensor watching for obstacles. If anything is within 5 cm, the car refuses to move, however hard the stick is pushed. It only drives again once the object is taken away.\n\n" +
-          "It's a small-scale demo of an idea for full-size cars: the same check could stop a car from reversing into something while parking.",
+          "The second version is driven with a PS5 controller, and an ultrasonic sensor continuously measures the distance to the nearest obstacle. Inside 5 cm, the lockout engages: the vehicle stays put however hard the stick is pushed, and it drives again only once the obstacle is removed.",
         flow: [
-          { label: "PS5 controller", detail: "Driver pushes the stick" },
+          { label: "PS5 controller", detail: "Driver applies throttle" },
           { label: "ESP32", detail: "Reads the controller and the ultrasonic distance" },
-          { label: "Safety check", detail: "Object within 5 cm → ignore the throttle" },
-          { label: "L298N + 4 motors", detail: "Drive only when the path is clear" },
+          { label: "Lockout check", detail: "Obstacle within 5 cm → ignore throttle" },
+          { label: "Motor driver + 4 motors", detail: "Drive only when the path is clear" },
         ],
         media: [
           {
             type: "video",
-            src: "/video/rc-car-obstacle-stop.mp4",
-            srcWebm: "/video/rc-car-obstacle-stop.webm",
-            poster: "/video/rc-car-obstacle-stop-poster.jpg",
-            alt: "Silent 11-second clip: a wooden board is placed next to the car's ultrasonic sensor and the car stays still while the PS5 controller is used; the board is lifted away and the car drives off.",
-            caption: "11-second clip, no sound: board placed by the sensor, the car stays put, then the board is lifted and the car drives off.",
+            src: "/video/reverse-lockout-demo.mp4",
+            srcWebm: "/video/reverse-lockout-demo.webm",
+            poster: "/video/reverse-lockout-demo-poster.jpg",
+            alt: "Silent 11-second clip: a wooden board is placed next to the vehicle's ultrasonic sensor and the vehicle stays still while the PS5 controller is used; the board is lifted away and the vehicle drives off.",
+            caption: "11-second test, no sound: obstacle placed by the sensor, the lockout holds the vehicle, then the obstacle is removed and it drives off.",
             width: 848,
             height: 478,
           },
           {
             type: "image",
-            src: "/images/rc-car/obstacle-blocked.jpg",
-            alt: "A wooden board stands a few centimetres from the car's ultrasonic sensor while a hand holds the PS5 controller in front of the car.",
-            caption: "Blocked: a board within 5 cm of the sensor, so the car won't move.",
+            src: "/images/reverse-lockout/obstacle-blocked.jpg",
+            alt: "A wooden board stands a few centimetres from the vehicle's ultrasonic sensor while a hand holds the PS5 controller in front of it.",
+            caption: "Lockout engaged: obstacle within 5 cm, so the vehicle won't move.",
             width: 848,
             height: 478,
           },
           {
             type: "image",
-            src: "/images/rc-car/obstacle-cleared.jpg",
-            alt: "A hand lifts the wooden board away from the car while the PS5 controller is held in the foreground.",
-            caption: "Cleared: the board is lifted away and the car can drive again.",
+            src: "/images/reverse-lockout/obstacle-cleared.jpg",
+            alt: "A hand lifts the wooden board away from the vehicle while the PS5 controller is held in the foreground.",
+            caption: "Lockout released: the obstacle is removed and the vehicle can drive again.",
             width: 848,
             height: 478,
           },
@@ -265,6 +269,8 @@ export const projects: Project[] = [
   },
   {
     slug: "football-injury",
+    short: "Football Fitness",
+    domains: ["Machine Learning", "Predictive Analytics", "Applied AI", "Sports Analytics", "Data Visualisation"],
     title: "Football Fitness & Injury Risk Predictor",
     tagline:
       "Streamlit app that tells a coach whether a player is fit to play, with recommended minutes and a check-by-check breakdown.",
@@ -390,14 +396,16 @@ export const projects: Project[] = [
   },
   {
     slug: "student-os",
+    short: "Student OS AI",
+    domains: ["Applied AI", "Generative AI", "Software Development"],
     title: "Student OS AI",
     tagline:
       "One place for a student's attendance, timetable, tasks, notes, planner and grades, with Gemini-powered AI on top.",
     category: "software",
     status: "complete",
-    priority: 2,
+    priority: 4,
     startDate: "[PLACEHOLDER — NEED USER INPUT]",
-    tags: ["typescript", "nextjs", "react", "express", "postgresql", "gemini-api", "full-stack"],
+    tags: ["typescript", "nextjs", "react", "express", "postgresql", "gemini-api"],
     software: {
       language: "TypeScript",
       framework: "Next.js 14 + React · Express API",
@@ -481,6 +489,8 @@ export const projects: Project[] = [
   },
   {
     slug: "line-follower",
+    short: "Line Follower",
+    domains: ["Robotics", "Embedded Systems", "Autonomous Navigation"],
     title: "Line Follower Robot",
     tagline: "Competition-ready two-wheel robot that tracks a black line using two IR sensors and an Arduino Mega.",
     category: "hardware",

@@ -7,6 +7,9 @@ export type ProjectStatus = "complete" | "in-progress" | "planned";
 
 export interface Project {
   slug: string;
+  short?: string;
+  /** Professional fields the project belongs to, shown on cards. Used to link projects. */
+  domains: string[];
   title: string;
   tagline: string;
   category: ProjectCategory;
@@ -107,6 +110,9 @@ export interface MediaItem {
 export interface SmallBuild {
   title: string;
   detail: string;
+  domain: string;
+  /** Live link, when the build is publicly usable. */
+  url?: string;
   kind: "hardware" | "software";
 }
 
