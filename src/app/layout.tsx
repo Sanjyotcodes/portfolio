@@ -31,7 +31,7 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  metadataBase: new URL("https://sanjyot.vercel.app"),
+  metadataBase: new URL("https://sanjyot-deshpande-nine.vercel.app"),
   openGraph: { title, description, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image", title, description: "Hardware by instinct. Software by intent." },
   robots: { index: true, follow: true },

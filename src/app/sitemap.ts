@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 
-const base = "https://sanjyot.vercel.app";
+const base = "https://sanjyot-deshpande-nine.vercel.app";
 
 const pages = [
   { path: "", priority: 1 },

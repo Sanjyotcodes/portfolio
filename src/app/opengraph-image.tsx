@@ -23,7 +23,7 @@ export default function Image() {
       >
         <div style={{ display: "flex", alignItems: "center", fontSize: 30, color: "#546173" }}>
           <div style={{ width: 16, height: 16, borderRadius: 8, background: "#0e5c46", marginRight: 16 }} />
-          sanjyot.vercel.app
+          sanjyot-deshpande-nine.vercel.app
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 92, fontWeight: 700, letterSpacing: -2 }}>
