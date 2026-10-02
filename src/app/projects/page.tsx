@@ -21,7 +21,7 @@ export default function ProjectsPage() {
     <main id="main-content" className="flex flex-col">
       <PageHeader
         title="Project board"
-        intro="Featured work, laid out as a circuit board. Each chip is a project, and copper traces join projects that share a field. Hover a chip to trace its connections, or pick a field."
+        intro="Featured work, laid out as a circuit board. Each chip is a project, and copper traces join projects that share a field. Hover or tap a chip to trace its connections, or pick a field."
       />
 
       <div className="px-4 pb-16 sm:px-6">
@@ -37,7 +37,7 @@ export default function ProjectsPage() {
             }
           />
 
-          <section className="mt-16 hidden md:block" aria-labelledby="featured">
+          <section className="mt-16" aria-labelledby="featured">
             <h2 id="featured" className="text-xl font-semibold text-text-primary">
               Featured projects
             </h2>
