@@ -506,9 +506,27 @@ export function ProjectExplorer({
 
   const shownSlug = hover ?? selected;
   const shown = projects.find((p) => p.slug === shownSlug) ?? flagship;
-  const shownLinks = [
-    ...new Set(edges.filter((e) => e.from === shown.slug || e.to === shown.slug).flatMap((e) => e.shared)),
-  ];
+  const refOf = useMemo(() => {
+    const m = new Map<string, string>();
+    [...projects].sort((a, b) => a.priority - b.priority).forEach((p, i) => m.set(p.slug, `U${i + 1}`));
+    return m;
+  }, [projects]);
+  const neighbours = edges
+    .filter((e) => e.from === shown.slug || e.to === shown.slug)
+    .map((e) => ({ p: projects.find((q) => q.slug === (e.from === shown.slug ? e.to : e.from))!, shared: e.shared }))
+    .filter((n) => n.p)
+    .sort((a, b) => a.p.priority - b.p.priority);
+
+  const choose = (slug: string) => {
+    setHover(null);
+    setSelected(slug);
+    setTapped(slug);
+  };
+  const pickField = (d: string | null) => {
+    setField(d);
+    setHover(null);
+    setTapped(null);
+  };
 
   const boardProps = {
     projects,
@@ -536,60 +554,135 @@ export function ProjectExplorer({
   };
 
   return (
-    <div>
-      {/* Field filter */}
-      <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by field">
-        {[null, ...domains].map((d) => {
-          const on = field === d;
-          return (
-            <button
-              key={d ?? "all"}
-              type="button"
-              aria-pressed={on}
-              onClick={() => {
-                setField(d);
-                setHover(null);
-                setTapped(null);
-              }}
-              className={`rounded-full border px-3 py-1 text-sm transition-colors ${
-                on
-                  ? "border-text-primary bg-text-primary text-bg-surface"
-                  : "border-border bg-bg-surface text-text-muted hover:border-border-hover hover:text-text-primary"
-              }`}
-            >
-              {d ?? "All fields"}
-            </button>
-          );
-        })}
+    <div className="rounded-2xl border border-border bg-bg-surface shadow-[0_1px_2px_rgba(21,32,44,0.04)]">
+      {/* Toolbar: field filter in one scrollable line */}
+      <div className="flex items-center gap-3 border-b border-border px-4 py-2.5">
+        <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted">Field</span>
+        <div className="relative min-w-0 flex-1">
+          <div
+            className="no-scrollbar flex gap-1.5 overflow-x-auto pr-8"
+            role="group"
+            aria-label="Filter projects by field"
+          >
+            {[null, ...domains].map((d) => {
+              const on = field === d;
+              return (
+                <button
+                  key={d ?? "all"}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => pickField(d)}
+                  className={`shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-[13px] transition-colors ${
+                    on
+                      ? "bg-text-primary text-bg-surface"
+                      : "text-text-muted hover:bg-bg-elevated hover:text-text-primary"
+                  }`}
+                >
+                  {d ?? "All"}
+                </button>
+              );
+            })}
+          </div>
+          <span
+            className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-bg-surface to-transparent"
+            aria-hidden="true"
+          />
+        </div>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-border bg-bg-surface">
+      <div>
         {/* Wide board for laptops, tall board for phones */}
-        <Board g={LANDSCAPE} className="hidden h-auto w-full md:block" {...boardProps} />
-        <Board g={PORTRAIT} className="block h-auto w-full md:hidden" {...boardProps} />
+        <div className="bg-bg-deep p-2 sm:p-3">
+          <Board g={LANDSCAPE} className="hidden h-auto w-full md:block" {...boardProps} />
+          <Board g={PORTRAIT} className="block h-auto w-full md:hidden" {...boardProps} />
+        </div>
 
-        {/* Detail panel */}
-        <div className="flex flex-col gap-4 border-t border-border p-5 sm:flex-row sm:items-center sm:justify-between" aria-live="polite">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg font-semibold text-text-primary">{shown.title}</h2>
+        {/* Inspector. On phones it docks to the bottom of the screen while the board is in view. */}
+        <aside
+          className="sticky bottom-0 z-10 flex flex-col gap-4 rounded-b-2xl border-t border-border bg-bg-surface px-4 py-3 shadow-[0_-8px_24px_-16px_rgba(21,32,44,0.35)] sm:p-5 lg:static lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-8 lg:p-6 lg:shadow-none"
+          aria-label="Selected project"
+        >
+          <div aria-live="polite" className="min-w-0">
+            <div className="flex items-center justify-between gap-3 lg:block">
+              <div className="min-w-0">
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted">
+                  Selected · {refOf.get(shown.slug)}
+                </p>
+                <h2 className="mt-1 truncate text-base font-semibold leading-snug text-text-primary lg:mt-1.5 lg:whitespace-normal lg:text-lg">
+                  {shown.title}
+                </h2>
+              </div>
+              <Link
+                href={`/projects/${shown.slug}`}
+                className="inline-flex shrink-0 items-center justify-center rounded-lg bg-accent-primary px-3.5 py-2 text-sm font-semibold text-white lg:hidden"
+              >
+                Open
+              </Link>
+            </div>
+            <p className="mt-1.5 text-[11px] text-text-muted lg:hidden">Tap a chip to select it, tap again to open.</p>
+            <div className="mt-2 hidden lg:block">
               <Badge variant={shown.category}>{CATEGORY_TEXT[shown.category]}</Badge>
             </div>
-            <p className="mt-1 text-sm text-text-muted">{shown.tagline}</p>
-            {shownLinks.length > 0 && (
-              <p className="mt-2 text-xs text-text-muted">
-                Connected through <span className="font-medium text-text-primary">{shownLinks.join(", ")}</span>
-              </p>
-            )}
-            <p className="mt-2 text-xs text-text-muted md:hidden">Tap a chip to see its connections.</p>
+            <p className="mt-3 hidden text-sm text-text-muted lg:block">{shown.tagline}</p>
+            <div className="mt-4 hidden items-center gap-3 lg:flex">
+              <Link
+                href={`/projects/${shown.slug}`}
+                className="inline-flex shrink-0 items-center justify-center rounded-lg bg-accent-primary px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+              >
+                Open project
+              </Link>
+              <p className="text-xs text-text-muted">Hover a chip to trace it; click to open.</p>
+            </div>
           </div>
-          <Link
-            href={`/projects/${shown.slug}`}
-            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-accent-primary px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-          >
-            Open project
-          </Link>
-        </div>
+
+          <div className="hidden lg:block">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted">Fields</h3>
+            <ul className="mt-2 flex flex-wrap gap-1.5">
+              {shown.domains.map((d) => (
+                <li key={d}>
+                  <button
+                    type="button"
+                    onClick={() => pickField(field === d ? null : d)}
+                    aria-pressed={field === d}
+                    className={`rounded-md border px-2 py-0.5 text-xs transition-colors ${
+                      field === d
+                        ? "border-accent-primary bg-accent-primary/10 text-accent-primary"
+                        : "border-border text-text-primary hover:border-border-hover"
+                    }`}
+                  >
+                    {d}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {neighbours.length > 0 && (
+            <div className="hidden lg:block">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted">Connected to</h3>
+              <ul className="mt-1 divide-y divide-border">
+                {neighbours.map(({ p, shared }) => (
+                  <li key={p.slug}>
+                    <button
+                      type="button"
+                      onClick={() => choose(p.slug)}
+                      className="group flex w-full items-baseline gap-3 py-1.5 text-left"
+                    >
+                      <span className="w-6 shrink-0 font-mono text-xs text-accent-code">{refOf.get(p.slug)}</span>
+                      <span className="min-w-0">
+                        <span className="block text-sm font-medium text-text-primary group-hover:text-accent-primary">
+                          {p.short ?? p.title}
+                        </span>
+                        <span className="block text-xs text-text-muted">{shared.join(", ")}</span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+        </aside>
       </div>
     </div>
   );

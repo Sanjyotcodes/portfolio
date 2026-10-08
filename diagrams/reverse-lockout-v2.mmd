@@ -1,0 +1,18 @@
+flowchart LR
+  PS5["PS5 controller<br/>driver's throttle"]
+  US["Ultrasonic sensor<br/>distance to obstacle"]
+  ESP["ESP32"]
+  CHK{"Obstacle<br/>within 5 cm?"}
+  HOLD["Ignore throttle<br/>vehicle stays put"]
+  DRV["L298N motor driver<br/>4× DC gear motors"]
+
+  PS5 --> ESP
+  US --> ESP
+  ESP --> CHK
+  CHK -- "yes" --> HOLD
+  CHK -- "no" --> DRV
+  HOLD -. "obstacle removed" .-> CHK
+
+  class PS5,US,ESP,DRV hw
+  class CHK decide
+  class HOLD out

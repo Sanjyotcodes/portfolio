@@ -1,0 +1,15 @@
+flowchart LR
+  USER(["Student"])
+  FE["Next.js 14 + React<br/>attendance · timetable · tasks<br/>notes · planner · grades"]
+  API["Express API<br/>TypeScript"]
+  DB[("PostgreSQL<br/>hosted on Neon")]
+  AI["Google Gemini API<br/>attendance insights<br/>questions about notes"]
+
+  USER --> FE
+  FE <--> API
+  API <--> DB
+  API <--> AI
+
+  class FE,API sw
+  class DB data
+  class AI out

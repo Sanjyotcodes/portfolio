@@ -37,7 +37,7 @@ export function SectionTabs({ items }: { items: TabItem[] }) {
       <div
         role="tablist"
         aria-label="Project sections"
-        className="-mx-4 flex gap-1 overflow-x-auto border-b border-border px-4 sm:mx-0 sm:px-0"
+        className="no-scrollbar -mx-4 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-border px-4 sm:mx-0 sm:px-0"
       >
         {items.map((item, i) => {
           const selected = i === active;
@@ -60,7 +60,7 @@ export function SectionTabs({ items }: { items: TabItem[] }) {
             >
               {item.title}
               {selected && (
-                <span className="absolute inset-x-2 -bottom-px h-0.5 bg-accent-primary" aria-hidden="true" />
+                <span className="absolute inset-x-2 bottom-0 h-0.5 bg-accent-primary" aria-hidden="true" />
               )}
             </button>
           );

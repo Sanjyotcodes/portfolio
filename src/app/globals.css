@@ -179,3 +179,19 @@ html[data-intro="skip"] .intro-overlay {
     margin: 14mm;
   }
 }
+
+/* Horizontal scrollers (toolbars, tab bars) without a visible scrollbar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Pre-rendered Mermaid diagrams: centred, never wider than their container. */
+.diagram svg {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+  max-width: 100%;
+}

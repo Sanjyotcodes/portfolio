@@ -1,0 +1,26 @@
+flowchart TB
+  %% A subgraph with no links inside is drawn across the stated direction.
+  subgraph head["Sensor head"]
+    direction TB
+    IR["4× IR<br/>A0–A3"]
+    US["Ultrasonic<br/>D9 · D10"]
+    COL["Colour<br/>I²C"]
+  end
+  MEGA["Arduino Mega 2560<br/>samples every 50 ms"]
+  subgraph pc["Computer"]
+    direction TB
+    DASH["SEACURE dashboard<br/>Processing"]
+    ML["predict.py<br/>Random Forest"]
+    TYPE["Show plastic type<br/>+ confidence"]
+    UNC["Show UNCERTAIN"]
+    DASH -- "each reading" --> ML
+    ML -- "60% or more" --> TYPE
+    ML -- "below 60%" --> UNC
+  end
+
+  head --> MEGA
+  MEGA -- "USB serial · 115,200 baud" --> pc
+
+  class IR,US,COL,MEGA hw
+  class DASH,ML sw
+  class TYPE,UNC out

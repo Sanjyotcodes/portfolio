@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
-import { ProjectCard, toCardProject } from "@/components/project-card";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { toCardProject } from "@/components/project-card";
+import { Badge } from "@/components/ui/badge";
 import { ProjectExplorer } from "@/components/project-board";
 import { GitHubIcon } from "@/components/icons";
 import { LiveLink } from "@/components/live-link";
 import { smallBuilds } from "@/data/small-builds";
-import { contact, sortedProjects } from "@/lib/content";
+import { categoryLabel, contact, sortedProjects } from "@/lib/content";
 import { allDomains, projectEdges } from "@/lib/graph";
 
 export const metadata: Metadata = {
@@ -21,7 +24,7 @@ export default function ProjectsPage() {
     <main id="main-content" className="flex flex-col">
       <PageHeader
         title="Project board"
-        intro="Featured work, laid out as a circuit board. Each chip is a project, and copper traces join projects that share a field. Hover or tap a chip to trace its connections, or pick a field."
+        intro="Featured work, laid out as a circuit board. Each chip is a project; copper traces join projects that share a field."
       />
 
       <div className="px-4 pb-16 sm:px-6">
@@ -38,14 +41,38 @@ export default function ProjectsPage() {
           />
 
           <section className="mt-16" aria-labelledby="featured">
-            <h2 id="featured" className="text-xl font-semibold text-text-primary">
-              Featured projects
-            </h2>
-            <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {projects.map((p) => (
-                <ProjectCard key={p.slug} project={p} />
-              ))}
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="featured" className="text-xl font-semibold text-text-primary">
+                Project index
+              </h2>
+              <p className="font-mono text-xs text-text-muted">Ref matches the chip on the board</p>
             </div>
+            <ol className="mt-5 divide-y divide-border overflow-hidden rounded-xl border border-border bg-bg-surface">
+              {projects.map((p, i) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/projects/${p.slug}`}
+                    className="group grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-start gap-x-4 gap-y-2 px-4 py-5 transition-colors hover:bg-bg-deep sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:px-6"
+                  >
+                    <span className="pt-0.5 font-mono text-sm text-accent-code">U{i + 1}</span>
+                    <span className="min-w-0">
+                      <span className="block font-semibold text-text-primary group-hover:text-accent-primary">{p.title}</span>
+                      <span className="mt-1 block text-sm text-text-muted">{p.tagline}</span>
+                      <span className="mt-2 block text-xs font-medium text-accent-primary">{p.domains.join(" · ")}</span>
+                    </span>
+                    <span className="flex items-center gap-3">
+                      <span className="hidden sm:inline-flex">
+                        <Badge variant={p.category}>{categoryLabel[p.category]}</Badge>
+                      </span>
+                      <ArrowUpRight
+                        className="h-4 w-4 text-text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-primary"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
           </section>
 
           <section className="mt-16" aria-labelledby="more-builds">

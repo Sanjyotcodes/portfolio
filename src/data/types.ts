@@ -58,17 +58,20 @@ export interface ProjectSection {
   /** Paragraphs separated by a blank line. */
   content: string;
   media?: MediaItem[];
-  /** A left-to-right pipeline, e.g. sensors → board → model. */
-  flow?: FlowStep[];
+  /** A Mermaid diagram from /diagrams, pre-rendered to src/diagrams/<name>.{wide,tall}.svg. */
+  diagram?: DiagramRef;
   table?: DataTable;
   snippets?: CodeSnippet[];
   /** Interactive widget rendered under the text (see components/demos). */
   demo?: "football-rule";
 }
 
-export interface FlowStep {
-  label: string;
-  detail?: string;
+export interface DiagramRef {
+  /** File name in /diagrams without ".mmd". */
+  name: string;
+  /** Full text description of what the diagram shows. */
+  alt: string;
+  caption?: string;
 }
 
 export interface DataTable {

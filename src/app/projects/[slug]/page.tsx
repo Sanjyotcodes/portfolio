@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Pending } from "@/components/ui/pending";
 import { ProjectCard } from "@/components/project-card";
 import { SectionTabs } from "@/components/section-tabs";
-import { Figures, Flow, Snippet, Table } from "@/components/section-blocks";
+import { Diagram, Figures, Snippet, Table } from "@/components/section-blocks";
 import { FootballRuleDemo } from "@/components/demos/football-rule";
 import { categoryLabel, confirmed, getProject, isPending, statusLabel } from "@/lib/content";
 import { relatedProjects } from "@/lib/graph";
@@ -151,7 +151,7 @@ export default async function ProjectPage({ params }: Params) {
 }
 
 function SectionBody({ section }: { section: ProjectSection }) {
-  const hasBlocks = !!(section.flow || section.table || section.snippets?.length || section.media?.length || section.demo);
+  const hasBlocks = !!(section.diagram || section.table || section.snippets?.length || section.media?.length || section.demo);
   if (isPending(section.content) && !hasBlocks) {
     return (
       <div className="rounded-xl border border-dashed border-border p-8 text-center">
@@ -175,7 +175,7 @@ function SectionBody({ section }: { section: ProjectSection }) {
           )}
         </div>
       )}
-      {section.flow && <Flow steps={section.flow} />}
+      {section.diagram && <Diagram diagram={section.diagram} />}
       {section.demo === "football-rule" && <FootballRuleDemo />}
       {section.table && <Table table={section.table} />}
       {section.media && <Figures media={section.media} />}

@@ -59,13 +59,11 @@ export const projects: Project[] = [
         content:
           "Every 50 ms (20 times a second) the Arduino Mega reads all six sensors and sends one line over USB: distance, the four IR values, then red, green, blue and clear light.\n\n" +
           "A dashboard written in Processing reads that stream and passes each reading to a Python model (predict.py) running alongside it. The model replies with a plastic type and a confidence score, which the dashboard shows live.",
-        flow: [
-          { label: "Sensors", detail: "4× TCRT5000 IR · HC-SR04 · TCS34725" },
-          { label: "Arduino Mega", detail: "Reads every sensor every 50 ms" },
-          { label: "USB serial", detail: "115,200 baud · 9 values per line" },
-          { label: "SEACURE dashboard", detail: "Processing 4 · live display" },
-          { label: "Python model", detail: "predict.py · type + confidence" },
-        ],
+        diagram: {
+          name: "seacure",
+          alt: "SEACURE architecture. A sensor head with four TCRT5000 IR sensors on analog pins A0 to A3, an HC-SR04 ultrasonic sensor on D9 and D10, and a TCS34725 colour sensor on I2C feeds an Arduino Mega 2560, which samples all six sensors every 50 ms. The Mega sends nine values per line over USB serial at 115,200 baud to a computer. There, the SEACURE dashboard in Processing passes each reading to predict.py, a Random Forest. At 60% confidence or more the dashboard shows the plastic type and confidence; below 60% it shows UNCERTAIN.",
+          caption: "From sensor to verdict. Green: hardware. Blue: software.",
+        },
       },
       {
         id: "hardware",
@@ -222,18 +220,20 @@ export const projects: Project[] = [
         content:
           "The first version proved out wireless driving. A simple web controller on a phone connects to the ESP32 over Wi-Fi using the board's IP address, with forward, back, left and right controls.\n\n" +
           "[PLACEHOLDER — NEED USER INPUT: Phone-controller video stills]",
+        diagram: {
+          name: "reverse-lockout-v1",
+          alt: "Version 1 control path. A web controller on the phone, with forward, back, left and right controls, connects over Wi-Fi to the ESP32's IP address. The ESP32 drives the L298N motor driver and four DC gear motors.",
+        },
       },
       {
         id: "lockout",
         title: "v2 · Safety lockout",
         content:
           "The second version is driven with a PS5 controller, and an ultrasonic sensor continuously measures the distance to the nearest obstacle. Inside 5 cm, the lockout engages: the vehicle stays put however hard the stick is pushed, and it drives again only once the obstacle is removed.",
-        flow: [
-          { label: "PS5 controller", detail: "Driver applies throttle" },
-          { label: "ESP32", detail: "Reads the controller and the ultrasonic distance" },
-          { label: "Lockout check", detail: "Obstacle within 5 cm → ignore throttle" },
-          { label: "Motor driver + 4 motors", detail: "Drive only when the path is clear" },
-        ],
+        diagram: {
+          name: "reverse-lockout-v2",
+          alt: "Version 2 control logic. The PS5 controller's throttle and the ultrasonic sensor's distance both go to the ESP32, which checks whether an obstacle is within 5 cm. If yes, it ignores the throttle and the vehicle stays put until the obstacle is removed. If no, it drives the L298N motor driver and the four DC gear motors.",
+        },
         media: [
           {
             type: "video",
@@ -340,6 +340,11 @@ export const projects: Project[] = [
           "A player is labelled fit when they pass at least 4 of 6 checks: fewer than 30 injury days this season, pace above 60, physique above 60, under 8,000 career minutes, a past-injury average under 20 days, and a work rate of at least moderate. A second target, recommended minutes (0 to 90), is worked out from injury days, workload, pace and physique.\n\n" +
           "Four models are trained on the same 80/20 split and compared: Random Forest, Gradient Boosting, XGBoost and an SVM. On the held-out 20%, Gradient Boosting matched the fit label 99.2% of the time, XGBoost 98.8%, Random Forest 98.1% and the SVM 91.9%.\n\n" +
           "Those scores show how well each model learns the 4-of-6 rule, since the label is calculated from the same stats the models see. They aren't a measure of predicting real future injuries. For scale, always answering \"fit\" would be right 87.3% of the time on the same test rows.",
+        diagram: {
+          name: "football-pipeline",
+          alt: "Training pipeline. 1,299 player-season records for 603 players from 2016 to 2020 provide nine inputs (age, pace, physique, rating, workload, injury history, work rate and BMI) and two targets: fit if a player passes at least 4 of 6 checks, and recommended minutes from 0 to 90. Random Forest, Gradient Boosting, XGBoost and an SVM are trained on the same 80/20 train-test split, and the Streamlit app shows the verdict, minutes and a check-by-check breakdown.",
+          caption: "Training pipeline, from app.py.",
+        },
         media: [
           {
             type: "image",
@@ -477,12 +482,10 @@ export const projects: Project[] = [
         id: "architecture",
         title: "Architecture",
         content: "A Next.js front end talks to a separate Express API written in TypeScript. Data lives in a hosted PostgreSQL database on Neon, and the API calls Gemini for the AI features.",
-        flow: [
-          { label: "Next.js 14 + React", detail: "Dashboard, attendance, timetable, notes…" },
-          { label: "Express API", detail: "TypeScript backend" },
-          { label: "PostgreSQL (Neon)", detail: "Subjects, classes, tasks, notes" },
-          { label: "Google Gemini", detail: "Attendance insights · questions about notes" },
-        ],
+        diagram: {
+          name: "student-os",
+          alt: "Student OS AI architecture. A student uses a Next.js 14 and React front end covering attendance, timetable, tasks, notes, planner and grades. It talks to an Express API written in TypeScript, which reads and writes a PostgreSQL database hosted on Neon and calls the Google Gemini API for attendance insights and questions about notes.",
+        },
       },
     ],
     connections: [],
@@ -528,6 +531,11 @@ export const projects: Project[] = [
         content:
           "The two sensors sit just either side of the line. While both see the light floor, the line is between them and the robot drives straight. When one sensor drifts onto the black line, the robot slows the wheel on that side so it turns back toward the line.\n\n" +
           "The sketch below shows that logic. It was written for this page to explain the idea; the original code isn't available.",
+        diagram: {
+          name: "line-follower-logic",
+          alt: "Steering logic. The robot reads its left and right IR sensors and checks which is over the line. Neither: both wheels forward. Left only: stop the left wheel and turn left. Right only: stop the right wheel and turn right. Both: stop, at the end of the track or a junction.",
+          caption: "The same logic as the illustrative sketch below.",
+        },
         snippets: [{ file: "line_follower_illustrative.ino", lang: "cpp", note: "illustrative, not the original code", code: "// Illustrative sketch: the standard two-sensor logic,\n// written for this page. Not the original competition code.\n\nconst int LEFT_IR  = 2;   // IR module, left of the line\nconst int RIGHT_IR = 3;   // IR module, right of the line\n\n// Most IR modules read HIGH over the black line.\n// The threshold pot on each module has to be calibrated for the track.\nbool onLine(int pin) { return digitalRead(pin) == HIGH; }\n\nvoid loop() {\n  bool left  = onLine(LEFT_IR);\n  bool right = onLine(RIGHT_IR);\n\n  if (!left && !right)      drive(FORWARD, FORWARD); // line is between the sensors\n  else if (left && !right)  drive(STOP, FORWARD);    // drifted right: turn left\n  else if (!left && right)  drive(FORWARD, STOP);    // drifted left: turn right\n  else                      drive(STOP, STOP);       // both on black: end or junction\n}" }],
       },
     ],

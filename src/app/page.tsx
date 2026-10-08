@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import { ProjectCard, toCardProject } from "@/components/project-card";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { PixelIntro } from "@/components/intro/pixel-intro";
-import { HeroField } from "@/components/hero-field";
+import { HeroScope } from "@/components/hero-scope";
 import { RotatingLine } from "@/components/rotating-line";
 import { contact, sortedProjects } from "@/lib/content";
 import { leadership } from "@/data/profile";
@@ -20,33 +20,37 @@ export default function Home() {
       <PixelIntro />
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border">
-        <HeroField />
-        <div className="relative mx-auto flex min-h-[78vh] max-w-6xl flex-col justify-center px-4 py-20 sm:px-6">
-          <p className="text-sm font-medium text-text-muted">
-            Electronics &amp; Computer Engineering (AI/ML) student at DES Pune University
-          </p>
-          <h1 className="mt-4 text-5xl font-semibold tracking-tight text-text-primary sm:text-7xl">
-            Sanjyot Deshpande
-          </h1>
-          <p className="mt-5 max-w-xl text-xl text-text-muted sm:text-2xl">{contact.tagline}</p>
-          <div className="mt-8">
-            <RotatingLine items={builds} />
+      <section className="border-b border-border">
+        <div className="mx-auto grid min-h-[78vh] max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:py-20">
+          <div>
+            <p className="text-sm font-medium text-text-muted">
+              Electronics &amp; Computer Engineering (AI/ML) student at DES Pune University
+            </p>
+            <h1 className="mt-4 text-5xl font-semibold tracking-tight text-text-primary sm:text-7xl">
+              Sanjyot Deshpande
+            </h1>
+            <p className="mt-5 max-w-xl text-xl text-text-muted sm:text-2xl">{contact.tagline}</p>
+            <div className="mt-8">
+              <RotatingLine items={builds} />
+            </div>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/projects"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-primary px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+              >
+                Explore the project board
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/recruiter"
+                className="inline-flex items-center justify-center rounded-lg border border-border-hover bg-bg-surface px-6 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-text-primary"
+              >
+                Recruiter Mode
+              </Link>
+            </div>
           </div>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/projects"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-primary px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
-            >
-              Explore the project board
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/recruiter"
-              className="inline-flex items-center justify-center rounded-lg border border-border-hover bg-bg-surface px-6 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-text-primary"
-            >
-              Recruiter Mode
-            </Link>
+          <div className="flex justify-center lg:justify-end">
+            <HeroScope />
           </div>
         </div>
       </section>

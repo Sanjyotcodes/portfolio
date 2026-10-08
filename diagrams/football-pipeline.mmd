@@ -1,0 +1,23 @@
+flowchart LR
+  DATA[("1,299 player-season records<br/>603 players · 2016–2020")]
+  FEAT["9 inputs<br/>age, pace, physique, rating,<br/>workload, injury history,<br/>work rate, BMI"]
+  LABEL["Targets<br/>fit: passes at least 4 of 6 checks<br/>recommended minutes 0–90"]
+  %% A subgraph with no links inside is drawn across the stated direction.
+  subgraph models["Same 80 / 20 train–test split"]
+    direction LR
+    RF["Random Forest"]
+    GB["Gradient Boosting"]
+    XGB["XGBoost"]
+    SVM["SVM"]
+  end
+  APP["Streamlit app<br/>verdict · minutes ·<br/>check-by-check breakdown"]
+
+  DATA --> FEAT
+  DATA --> LABEL
+  FEAT --> models
+  LABEL --> models
+  models --> APP
+
+  class DATA data
+  class FEAT,LABEL,RF,GB,XGB,SVM sw
+  class APP out

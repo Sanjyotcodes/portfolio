@@ -116,12 +116,18 @@ interface Skill {
 
 ### Project Board (`/projects`, formerly Project Galaxy)
 
-- Desktop: 2D SVG graph — each project is a node, connections are edges
-- Nodes positioned by category (hardware left, software right, hybrid center)
-- Click a node → navigates to that project page
-- Hover → shows project tagline
-- Mobile (<768px): falls back to a vertical card list, sorted by priority
-- Connections derived from `project.connections[]` in data
+- A PCB: each project is a chip (ref U1… by priority), copper traces join projects that share a field (`domains`)
+- Laptops: wide board, categories left to right (hardware · hybrid · software). Phones: the same board transposed into a tall portrait layout
+- Field toolbar filters; inspector under the board shows the selected chip, its fields and connected chips
+- Hover/focus lights a chip's traces; click opens the project. On touch: first tap selects, second tap opens
+- The Project index below uses the same refs as the chips
+
+### Diagrams
+
+- Mermaid sources live in `/diagrams/*.mmd`; add `<name>.tall.mmd` when the phone version needs a different layout
+- Render with `node scripts/render-diagrams.mjs` (needs mermaid + playwright); commit the SVGs in `src/diagrams`
+- Reference from a section with `diagram: { name, alt, caption }`; alt text must describe the whole diagram
+- Diagrams restate facts already on the page; never add components or numbers that aren't confirmed
 
 ### No project counts (decided 2026-10-02)
 

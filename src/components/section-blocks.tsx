@@ -1,34 +1,44 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import Image from "next/image";
 import { codeToHtml, createCssVariablesTheme } from "shiki";
-import type { CodeSnippet, DataTable, FlowStep, MediaItem } from "@/data/types";
+import { ExpandDiagram } from "@/components/expand-diagram";
+import type { CodeSnippet, DataTable, DiagramRef, MediaItem } from "@/data/types";
 
 /* Server-only building blocks for project sections. Highlighting runs at build
    time, so code blocks ship as plain HTML with zero client JavaScript. */
 
 const theme = createCssVariablesTheme({ name: "soldering", variablePrefix: "--shiki-" });
 
-export function Flow({ steps }: { steps: FlowStep[] }) {
+/** A pre-rendered Mermaid diagram: wide drawing on laptops, tall one on phones.
+    The SVGs are inlined so they use the page's own fonts. */
+export function Diagram({ diagram }: { diagram: DiagramRef }) {
+  const read = (variant: "wide" | "tall") =>
+    readFileSync(path.join(process.cwd(), "src", "diagrams", `${diagram.name}.${variant}.svg`), "utf8");
+  const wideId = `diagram-${diagram.name}`;
   return (
-    <ol className="flex flex-col gap-2 md:flex-row md:items-stretch md:gap-0" aria-label="System pipeline">
-      {steps.map((step, i) => (
-        <li key={step.label} className="flex flex-col md:flex-1 md:flex-row md:items-center">
-          <div className="flex-1 rounded-lg border border-border bg-bg-surface px-4 py-3">
-            <p className="font-mono text-[11px] text-accent-code">{String(i + 1).padStart(2, "0")}</p>
-            <p className="mt-0.5 text-sm font-semibold text-text-primary">{step.label}</p>
-            {step.detail && <p className="mt-1 text-xs leading-snug text-text-muted">{step.detail}</p>}
-          </div>
-          {i < steps.length - 1 && (
-            <span
-              className="self-center px-1.5 py-0.5 font-mono text-accent-primary md:py-0"
-              aria-hidden="true"
-            >
-              <span className="md:hidden">↓</span>
-              <span className="hidden md:inline">→</span>
-            </span>
-          )}
-        </li>
-      ))}
-    </ol>
+    <figure className="overflow-hidden rounded-lg border border-border bg-bg-surface">
+      <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2">
+        <span className="font-mono text-xs text-accent-code">{diagram.name}.mmd</span>
+        <ExpandDiagram sourceId={wideId} svgId={`dg-${diagram.name}-wide`} label={diagram.alt} />
+      </div>
+      <div
+        id={wideId}
+        role="img"
+        aria-label={diagram.alt}
+        className="diagram hidden px-4 py-5 md:block"
+        dangerouslySetInnerHTML={{ __html: read("wide") }}
+      />
+      <div
+        role="img"
+        aria-label={diagram.alt}
+        className="diagram px-3 py-4 md:hidden"
+        dangerouslySetInnerHTML={{ __html: read("tall") }}
+      />
+      {diagram.caption && (
+        <figcaption className="border-t border-border px-4 py-3 text-sm text-text-muted">{diagram.caption}</figcaption>
+      )}
+    </figure>
   );
 }
 

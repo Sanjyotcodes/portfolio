@@ -1,0 +1,10 @@
+flowchart LR
+  PHONE["Phone<br/>web controller<br/>forward · back · left · right"]
+  ESP["ESP32"]
+  DRV["L298N motor driver<br/>4× DC gear motors"]
+
+  PHONE -- "Wi-Fi<br/>ESP32's IP address" --> ESP
+  ESP --> DRV
+
+  class PHONE sw
+  class ESP,DRV hw

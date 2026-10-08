@@ -1,0 +1,17 @@
+flowchart LR
+  READ["Read left and right<br/>IR sensors"]
+  Q{"Which sensor<br/>is over the line?"}
+  F["Neither<br/>both wheels forward"]
+  L["Left only<br/>stop left wheel · turn left"]
+  R["Right only<br/>stop right wheel · turn right"]
+  S["Both<br/>stop · end or junction"]
+
+  READ --> Q
+  Q --> F
+  Q --> L
+  Q --> R
+  Q --> S
+
+  class READ hw
+  class Q decide
+  class F,L,R,S out

@@ -246,6 +246,10 @@ Derived counts — total projects, sensors used, boards used, etc. **All numbers
 
 - 2026-10-02 · Attendance Manager → "Attendance Console" (the live app's own name), live at https://sanjyot-attendence.netlify.app (Netlify). Linked from home "Also built", Projects "More builds", Software Lab and Recruiter Mode. Kept as a smaller build; could become a full project page if screenshots are provided (the workspace can't reach netlify.app to capture them).
 
+- 2026-10-08 · Hero: dot-grid background removed (looked generic). Replaced by an oscilloscope (src/components/hero-scope.tsx) showing simulated signals from hardware in his projects: motor PWM (490 Hz), HC-SR04 echo (58 µs/cm, as in Seacure.ino), a 115200 8N1 UART frame spelling SANJYOT, and an IR sensor on A0. Channel buttons, pointer probe, auto-cycles until used, static under reduced motion, pauses off-screen.
+- 2026-10-08 · Project Board page: board framed like an EDA tool — one-line field toolbar, inspector strip under the board (selected chip, fields, connected chips, Open), docked to the bottom of the screen on phones. "Featured projects" cards replaced by a Project index whose refs (U1…) match the chips.
+- 2026-10-08 · Architecture diagrams moved to Mermaid: sources in /diagrams/*.mmd (optional <name>.tall.mmd for phones), rendered to inline SVG by scripts/render-diagrams.mjs and committed in src/diagrams, so visitors never download Mermaid. Diagrams only restate facts already on the site. `flow` steps removed from the data model; sections use `diagram: { name, alt, caption }`. Expand button opens the diagram full screen. Mermaid quirk: a subgraph with no internal links is drawn across its stated direction.
+
 ## INFORMATION STILL NEEDED
 
 ### Batch 2 — For project pages (Phases 8–14)
