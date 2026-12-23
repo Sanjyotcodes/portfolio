@@ -3,7 +3,8 @@ import Link from "next/link";
 import { skills } from "@/data/skills";
 import { PageHeader } from "@/components/page-header";
 import { TerminalSession, type TermStep } from "@/components/terminal-session";
-import { contact, sortedProjects } from "@/lib/content";
+import { contact, hardwareProjects, softwareProjects, sortedProjects } from "@/lib/content";
+import { achievements, leadershipRoles } from "@/data/profile";
 
 export const metadata: Metadata = {
   title: "Terminal | Sanjyot Deshpande",
@@ -32,12 +33,24 @@ function buildSession(): TermStep[] {
       ],
     },
     {
-      cmd: "ls projects/",
-      output: [{ text: projects.map((p) => `${p.slug}/`).join("  "), items: projects.map((p) => `${p.slug}/`), tone: "teal" }],
+      cmd: "ls hardware/",
+      output: [{ text: hardwareProjects().map((p) => `${p.slug}/`).join("  "), items: hardwareProjects().map((p) => `${p.slug}/`), tone: "accent" }],
     },
     {
-      cmd: `cat projects/${flagship.slug}/README`,
+      cmd: "ls software/",
+      output: [{ text: softwareProjects().map((p) => `${p.slug}/`).join("  "), items: softwareProjects().map((p) => `${p.slug}/`), tone: "teal" }],
+    },
+    {
+      cmd: `cat hardware/${flagship.slug}/README`,
       output: [{ text: flagship.title }, { text: flagship.tagline, tone: "muted" }],
+    },
+    {
+      cmd: "cat achievements.log",
+      output: achievements.map((a) => ({ text: `${a.when.padEnd(22)} ${a.title}` })),
+    },
+    {
+      cmd: "cat leadership.log",
+      output: leadershipRoles.map((r) => ({ text: `${r.when.padEnd(16)} ${r.role}` })),
     },
     {
       cmd: "cat contact.txt",
@@ -54,7 +67,7 @@ function buildSession(): TermStep[] {
 export default function TerminalPage() {
   return (
     <main id="main-content" className="flex flex-col">
-      <PageHeader title="Resume, in a terminal" intro="Same resume, different interface. Every line below is printed from the site's project and skill data." />
+      <PageHeader no="§ 5 · Terminal" title="Resume, in a terminal" intro="Same resume, different interface. Every line below is printed from the site's project and skill data." />
       <div className="px-4 pb-16 sm:px-6">
         <div className="mx-auto max-w-3xl">
           <TerminalSession steps={buildSession()} />

@@ -24,49 +24,47 @@ const { chromium } = await import(
 // Shared styles, appended to every diagram: hardware green, software blue,
 // decisions in copper, results and data in neutral tones.
 const CLASSES = `
-  classDef hw fill:#e8f2ee,stroke:#0e5c46,stroke-width:1.5px,color:#15202c
-  classDef sw fill:#eaf0fa,stroke:#2453a6,stroke-width:1.5px,color:#15202c
-  classDef decide fill:#fbf4e4,stroke:#9a7433,stroke-width:1.5px,color:#15202c
-  classDef out fill:#ffffff,stroke:#3b4757,stroke-width:1.5px,color:#15202c
-  classDef data fill:#f3f5f8,stroke:#546173,stroke-width:1.5px,color:#15202c
+  classDef hw fill:#e6efe9,stroke:#1f5a44,stroke-width:1.5px,color:#111111
+  classDef sw fill:#e9edfb,stroke:#2d4fd6,stroke-width:1.5px,color:#111111
+  classDef decide fill:#f8ece2,stroke:#b8361d,stroke-width:1.5px,color:#111111
+  classDef out fill:#fbf9f4,stroke:#111111,stroke-width:1.5px,color:#111111
+  classDef data fill:#efebe2,stroke:#57534c,stroke-width:1.5px,color:#111111
 `;
 
-const font = (file, weight) =>
-  `@font-face{font-family:"IBM Plex Sans";font-weight:${weight};src:url(data:font/woff2;base64,${readFileSync(
-    path.join(root, "src/fonts", file)
+// Inter Tight (variable), the site's own sans, so diagram text matches the page.
+const font = () =>
+  `@font-face{font-family:"Inter Tight";font-weight:100 900;src:url(data:font/woff2;base64,${readFileSync(
+    path.join(root, "src/fonts", "InterTight-var.woff2")
   ).toString("base64")}) format("woff2")}`;
 
 const browser = await chromium.launch();
 const page = await browser.newPage();
 await page.setContent(
-  `<!doctype html><html><head><style>${font("PlexSans-400.woff2", 400)}${font("PlexSans-500.woff2", 500)}${font(
-    "PlexSans-600.woff2",
-    600
-  )}body{font-family:"IBM Plex Sans"}</style></head><body><div id="probe" style="font-weight:400">a<b style="font-weight:600">b</b></div></body></html>`
+  `<!doctype html><html><head><style>${font()}body{font-family:"Inter Tight"}</style></head><body><div id="probe" style="font-weight:400">a<b style="font-weight:600">b</b></div></body></html>`
 );
 await page.addScriptTag({ path: mermaidJs });
 await page.evaluate(async () => {
   await document.fonts.ready;
-  await Promise.all(["400", "500", "600"].map((w) => document.fonts.load(`${w} 15px "IBM Plex Sans"`)));
+  await Promise.all(["400", "500", "600"].map((w) => document.fonts.load(`${w} 15px "Inter Tight"`)));
   window.mermaid.initialize({
     startOnLoad: false,
     securityLevel: "strict",
     theme: "base",
-    fontFamily: '"IBM Plex Sans"',
+    fontFamily: '"Inter Tight"',
     htmlLabels: true,
     flowchart: { htmlLabels: true, curve: "basis", padding: 14, nodeSpacing: 34, rankSpacing: 46, useMaxWidth: true },
     themeVariables: {
-      fontFamily: '"IBM Plex Sans"',
+      fontFamily: '"Inter Tight"',
       fontSize: "15px",
-      primaryColor: "#ffffff",
-      primaryBorderColor: "#3b4757",
-      primaryTextColor: "#15202c",
-      lineColor: "#6b7787",
-      textColor: "#15202c",
-      clusterBkg: "#f6f8fa",
-      clusterBorder: "#c3ccd6",
-      edgeLabelBackground: "#ffffff",
-      titleColor: "#546173",
+      primaryColor: "#fbf9f4",
+      primaryBorderColor: "#111111",
+      primaryTextColor: "#111111",
+      lineColor: "#6b665c",
+      textColor: "#111111",
+      clusterBkg: "#f4f1ea",
+      clusterBorder: "#cfc8b8",
+      edgeLabelBackground: "#fbf9f4",
+      titleColor: "#57534c",
     },
   });
 });
@@ -92,8 +90,8 @@ for (const file of files.filter((f) => f.endsWith(".mmd") && !f.endsWith(".tall.
     let svg = await page.evaluate(async ([id, text]) => (await window.mermaid.render(id, text)).svg, [id, text]);
     svg = svg
       // Use the site's own font variable, so text matches the page exactly.
-      .replaceAll('"IBM Plex Sans"', "var(--font-sans)")
-      .replaceAll("&quot;IBM Plex Sans&quot;", "var(--font-sans)")
+      .replaceAll('"Inter Tight"', "var(--font-sans)")
+      .replaceAll("&quot;Inter Tight&quot;", "var(--font-sans)")
       // The figure around it carries the accessible description.
       .replace(/\s(role|aria-roledescription|aria-labelledby|aria-describedby)="[^"]*"/g, "")
       .replace("<svg ", '<svg aria-hidden="true" focusable="false" ');

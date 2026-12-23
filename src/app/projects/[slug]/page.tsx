@@ -4,14 +4,12 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Bug } from "lucide-react";
 import { projects } from "@/data/projects";
 import type { Project, ProjectSection } from "@/data/types";
-import { Badge } from "@/components/ui/badge";
 import { Pending } from "@/components/ui/pending";
 import { ProjectCard } from "@/components/project-card";
 import { SectionTabs } from "@/components/section-tabs";
 import { Diagram, Figures, Snippet, Table } from "@/components/section-blocks";
-import { FootballRuleDemo } from "@/components/demos/football-rule";
-import { categoryLabel, confirmed, getProject, isPending, statusLabel } from "@/lib/content";
-import { relatedProjects } from "@/lib/graph";
+import { boardRef, categoryLabel, confirmed, getProject, hardwareProjects, isPending, softwareProjects, statusLabel } from "@/lib/content";
+import { toCardProject } from "@/components/project-card";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -37,53 +35,60 @@ export default async function ProjectPage({ params }: Params) {
   if (!project) notFound();
 
   const links = project.links.filter((l) => !isPending(l.url));
-  const related = relatedProjects(project.slug);
+  const sw = project.category === "software";
+  const sameBoard = (sw ? softwareProjects() : hardwareProjects()).filter((p) => p.slug !== project.slug).slice(0, 3);
+  const ref = boardRef(project);
 
   return (
     <main id="main-content" className="flex flex-col">
-      <header className="px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
+      <header className="px-4 pb-10 pt-10 sm:px-6 sm:pt-14">
         <div className="mx-auto max-w-6xl">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-1.5 text-sm text-text-muted hover:text-accent-primary"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" /> All projects
+          <Link href="/projects" className="inline-flex items-center gap-1.5 text-sm text-text-muted hover:text-text-primary">
+            <ArrowLeft className="h-3.5 w-3.5" /> All work
           </Link>
 
-          <div className="mt-6 flex flex-wrap items-center gap-2">
-            {project.priority === 1 && <Badge variant="hardware">Flagship project</Badge>}
-            <Badge variant={project.category}>{categoryLabel[project.category]}</Badge>
-            <Badge variant="status">{statusLabel[project.status]}</Badge>
-          </div>
-
-          <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">
-            {project.title}
-          </h1>
-          <p className="mt-3 max-w-2xl text-lg text-text-muted">{project.tagline}</p>
-          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Fields">
-            {project.domains.map((d) => (
-              <li key={d} className="rounded-md bg-bg-elevated px-2 py-0.5 text-xs font-medium text-text-primary">
-                {d}
-              </li>
-            ))}
-          </ul>
-
-          {links.length > 0 && (
-            <div className="mt-6 flex flex-wrap gap-3">
-              {links.map((link) => (
-                <a
-                  key={link.url}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-medium text-text-primary transition-colors hover:border-accent-primary hover:text-accent-primary"
-                >
-                  {link.label}
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-              ))}
+          <div className="mt-6 border-y border-text-primary">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-border py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted">
+              <span className={sw ? "text-accent-secondary" : "text-accent-primary"}>
+                {ref} · {sw ? "Systems board" : "Project board"}
+              </span>
+              <span>{categoryLabel[project.category]}</span>
+              <span className={project.status === "proposal" ? "text-accent-code" : ""}>{statusLabel[project.status]}</span>
+              {project.priority === 1 && <span className="text-accent-code">Flagship</span>}
             </div>
-          )}
+            <div className="grid gap-6 py-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
+              <div>
+                <h1 className="text-4xl font-bold leading-[1.02] tracking-[-0.035em] text-text-primary sm:text-5xl">{project.title}</h1>
+                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-text-muted">{project.tagline}</p>
+                {project.context && <p className="mt-4 text-sm font-medium text-text-primary">{project.context}</p>}
+              </div>
+              <div className="lg:text-right">
+                <ul className="flex flex-wrap gap-1.5 lg:justify-end" aria-label="Fields">
+                  {project.domains.map((d) => (
+                    <li key={d} className="border border-border bg-bg-surface px-2 py-0.5 text-xs font-medium text-text-primary">
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+                {links.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-2 lg:justify-end">
+                    {links.map((link) => (
+                      <a
+                        key={link.url}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 bg-text-primary px-4 py-2 text-sm font-medium text-bg-surface transition-opacity hover:opacity-85"
+                      >
+                        {link.label}
+                        <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -125,22 +130,15 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </div>
 
-      {related.length > 0 && (
-        <section className="border-t border-border px-4 py-14 sm:px-6" aria-labelledby="related">
-          <div className="mx-auto max-w-6xl">
-            <h2 id="related" className="mb-6 text-xl font-semibold text-text-primary">
-              Connected projects
+      {sameBoard.length > 0 && (
+        <section className="px-4 pb-20 sm:px-6" aria-labelledby="related">
+          <div className="mx-auto max-w-6xl border-t border-text-primary pt-6">
+            <h2 id="related" className="mb-6 text-2xl font-bold tracking-[-0.025em] text-text-primary">
+              More on the {sw ? "systems" : "project"} board
             </h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map(({ project: p, shared }) => (
-                <div key={p.slug} className="flex flex-col gap-2">
-                  {shared.length > 0 && (
-                    <p className="text-xs text-text-muted">
-                      Shared field: <span className="font-medium text-text-primary">{shared.join(", ")}</span>
-                    </p>
-                  )}
-                  <ProjectCard project={p} />
-                </div>
+              {sameBoard.map((p) => (
+                <ProjectCard key={p.slug} project={toCardProject(p)} />
               ))}
             </div>
           </div>
@@ -151,10 +149,10 @@ export default async function ProjectPage({ params }: Params) {
 }
 
 function SectionBody({ section }: { section: ProjectSection }) {
-  const hasBlocks = !!(section.diagram || section.table || section.snippets?.length || section.media?.length || section.demo);
+  const hasBlocks = !!(section.diagram || section.table || section.snippets?.length || section.media?.length);
   if (isPending(section.content) && !hasBlocks) {
     return (
-      <div className="rounded-xl border border-dashed border-border p-8 text-center">
+      <div className="border border-dashed border-border p-8 text-center">
         <Pending label={`${section.title}: write-up in progress`} />
       </div>
     );
@@ -176,7 +174,6 @@ function SectionBody({ section }: { section: ProjectSection }) {
         </div>
       )}
       {section.diagram && <Diagram diagram={section.diagram} />}
-      {section.demo === "football-rule" && <FootballRuleDemo />}
       {section.table && <Table table={section.table} />}
       {section.media && <Figures media={section.media} />}
       {section.snippets?.map((sn) => <Snippet key={sn.file + sn.code.slice(0, 20)} snippet={sn} />)}
@@ -215,7 +212,7 @@ function DebugEntries({ project, intro }: { project: Project; intro?: string }) 
       ) : (
         <ol className="space-y-4">
           {entries.map((e, i) => (
-            <li key={i} className="rounded-xl border border-border bg-bg-surface p-5 font-mono text-sm">
+            <li key={i} className="border border-border bg-bg-surface p-5 font-mono text-sm">
               <p>
                 <span className="text-danger">✗ problem</span>{" "}
                 <span className="text-text-primary">{e.problem}</span>
@@ -270,7 +267,8 @@ function SpecSheet({ project }: { project: Project }) {
   const hw = project.hardware;
   const sw = project.software;
   return (
-    <div className="rounded-xl border border-border bg-bg-surface p-5">
+    <div className="border border-text-primary bg-bg-surface p-5">
+      <p className="mb-3 border-b border-border pb-2 font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted">Specifications</p>
       {hw && (
         <>
           <h2 className="text-sm font-semibold text-accent-primary">Hardware</h2>

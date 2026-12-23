@@ -24,7 +24,7 @@ export function RotatingLine({ items }: { items: string[] }) {
       <span className="sr-only">{sentence}</span>
       <span aria-hidden="true" className="inline-flex items-baseline gap-2">
         I build
-        <span className="relative inline-block min-w-[16ch] overflow-hidden align-bottom">
+        <span className="relative inline-block min-w-[24ch] overflow-hidden align-bottom">
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
               key={items[i]}

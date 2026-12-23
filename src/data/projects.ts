@@ -12,6 +12,9 @@ export const projects: Project[] = [
     status: "complete",
     priority: 1,
     startDate: "[PLACEHOLDER — NEED USER INPUT]",
+    pictogram: "sensor-array",
+    context: "On-Job Training · CIIAR, DES Pune University · 26 May – 26 June 2026",
+    bridge: { label: "predict.py", detail: "Random Forest · reads the Mega over USB serial" },
     tags: ["arduino", "sensors", "ir-sensors", "ultrasonic", "python", "machine-learning", "random-forest", "sensor-fusion", "processing", "synthetic-data"],
     hardware: {
       board: "Arduino Mega 2560",
@@ -41,7 +44,8 @@ export const projects: Project[] = [
         title: "Problem",
         content:
           "Plastic waste is building up in the ocean and on land. Camera-based systems can spot it, but they are expensive.\n\n" +
-          "SEACURE is a low-cost prototype that takes a different route: it identifies plastic using simple sensors instead of a camera. Four infrared reflectance sensors, an ultrasonic distance sensor and a colour sensor all look at the same sample, and a machine-learning model combines their readings.",
+          "SEACURE is a low-cost prototype that takes a different route: it identifies plastic using simple sensors instead of a camera. Four infrared reflectance sensors, an ultrasonic distance sensor and a colour sensor all look at the same sample, and a machine-learning model combines their readings.\n\n" +
+          "Sanjyot worked on it as the research project of his one-month On-Job Training (26 May to 26 June 2026) at the Centre for Interdisciplinary, Integrated and Applied Research (CIIAR), DES Pune University, under Dr. Rahul Mungikar, Director of CIIAR, with Dr. Prajakta Khadilkar and Dr. Vaibhav Khatavkar. The project's formal title was \u201cSmart Embedded System for Marine Plastic Waste Detection\u201d.",
         media: [
           {
             type: "image",
@@ -175,7 +179,6 @@ export const projects: Project[] = [
         fix: "Rearranged the sensors and trained the ML model on a synthetic dataset.",
       },
     ],
-    connections: [],
   },
   {
     slug: "reverse-collision-lockout",
@@ -188,6 +191,7 @@ export const projects: Project[] = [
     status: "complete",
     priority: 2,
     startDate: "[PLACEHOLDER — NEED USER INPUT]",
+    pictogram: "vehicle",
     tags: ["esp32", "l298n", "wifi", "ps5-controller", "ultrasonic"],
     hardware: {
       board: "ESP32",
@@ -265,139 +269,6 @@ export const projects: Project[] = [
       },
     ],
     debugLog: [],
-    connections: [],
-  },
-  {
-    slug: "football-injury",
-    short: "Football Fitness",
-    domains: ["Machine Learning", "Predictive Analytics", "Applied AI", "Sports Analytics", "Data Visualisation"],
-    title: "Football Fitness & Injury Risk Predictor",
-    tagline:
-      "Streamlit app that tells a coach whether a player is fit to play, with recommended minutes and a check-by-check breakdown.",
-    category: "software",
-    status: "complete",
-    priority: 3,
-    startDate: "[PLACEHOLDER — NEED USER INPUT]",
-    tags: ["python", "machine-learning", "random-forest", "scikit-learn", "xgboost", "streamlit", "sports-analytics"],
-    software: {
-      language: "Python",
-      framework: "Streamlit",
-      mlModel: "Random Forest · Gradient Boosting · XGBoost · SVM",
-      features: [
-        "Fit / Not fit call per player",
-        "Recommended playing minutes",
-        "Check-by-check decision breakdown",
-        "Side-by-side model comparison",
-      ],
-    },
-    links: [
-      { label: "GitHub", url: "https://github.com/Sanjyotcodes/Football-Player-Fitness-Injury-Prediction-System" },
-    ],
-    sections: [
-      {
-        id: "problem",
-        title: "Problem",
-        content:
-          "Before a match, a team has to decide whether each player is ready to play. Overplaying a player who is carrying fatigue or a recent injury raises the chance of getting hurt again.\n\n" +
-          "This app takes a player's stats and injury history and gives the team a clear answer: fit to play or not, how many minutes to play them, and which checks they passed or failed. The aim is to help reduce avoidable injuries.",
-        media: [
-          {
-            type: "image",
-            src: "/images/football/dashboard-overview.jpg",
-            alt: "Football Fitness Predictor dashboard: a sidebar with player lookup, dataset info and the best model (Gradient Boosting, accuracy 0.992), and a main panel showing 1,299 records, 88.5% fit players, 78 average injury days, 70.6 average pace and 4 models trained.",
-            caption: "The app's dashboard, running from the GitHub repo.",
-            width: 1440,
-            height: 840,
-          },
-        ],
-      },
-      {
-        id: "data",
-        title: "Data",
-        content:
-          "The app uses 1,299 player-season records covering 603 professional footballers across the 2016 to 2020 seasons. Each row combines FIFA ratings (pace, physique, overall) with minutes played and days missed through injury.\n\n" +
-          "Nine of those stats are fed to the models:",
-        table: {
-          caption: "Model inputs, from app.py",
-          columns: ["Input", "What it measures"],
-          rows: [
-            ["age", "Player age"],
-            ["pace", "FIFA pace rating"],
-            ["physic", "FIFA physique rating"],
-            ["fifa_rating", "Overall FIFA rating"],
-            ["cumulative_minutes_played", "Career workload in minutes"],
-            ["season_days_injured", "Days injured this season"],
-            ["avg_days_injured_prev_seasons", "Average days injured in past seasons"],
-            ["work_rate_numeric", "Work rate (Low/Low → High/High as a number)"],
-            ["bmi", "Body-mass index"],
-          ],
-        },
-      },
-      {
-        id: "model",
-        title: "Model",
-        content:
-          "A player is labelled fit when they pass at least 4 of 6 checks: fewer than 30 injury days this season, pace above 60, physique above 60, under 8,000 career minutes, a past-injury average under 20 days, and a work rate of at least moderate. A second target, recommended minutes (0 to 90), is worked out from injury days, workload, pace and physique.\n\n" +
-          "Four models are trained on the same 80/20 split and compared: Random Forest, Gradient Boosting, XGBoost and an SVM. On the held-out 20%, Gradient Boosting matched the fit label 99.2% of the time, XGBoost 98.8%, Random Forest 98.1% and the SVM 91.9%.\n\n" +
-          "Those scores show how well each model learns the 4-of-6 rule, since the label is calculated from the same stats the models see. They aren't a measure of predicting real future injuries. For scale, always answering \"fit\" would be right 87.3% of the time on the same test rows.",
-        diagram: {
-          name: "football-pipeline",
-          alt: "Training pipeline. 1,299 player-season records for 603 players from 2016 to 2020 provide nine inputs (age, pace, physique, rating, workload, injury history, work rate and BMI) and two targets: fit if a player passes at least 4 of 6 checks, and recommended minutes from 0 to 90. Random Forest, Gradient Boosting, XGBoost and an SVM are trained on the same 80/20 train-test split, and the Streamlit app shows the verdict, minutes and a check-by-check breakdown.",
-          caption: "Training pipeline, from app.py.",
-        },
-        media: [
-          {
-            type: "image",
-            src: "/images/football/model-comparison.jpg",
-            alt: "Model comparison tables. Classification accuracy: Random Forest 98.1%, Gradient Boosting 99.2% (best), SVM 91.9%, XGBoost 98.8%; recall is 100% for all four. Regression R²: Random Forest 0.991, Gradient Boosting 0.996, SVM 0.829, XGBoost 0.993.",
-            caption: "Model Comparison tab: every model trained on the same split.",
-            width: 980,
-            height: 612,
-          },
-        ],
-      },
-      {
-        id: "dashboard",
-        title: "Dashboard",
-        content:
-          "Enter a player's ID and the app returns a verdict, recommended minutes and a breakdown of each check. The dashboard tab charts pace, injury days by position, correlations and which inputs the Random Forest leans on most.",
-        media: [
-          {
-            type: "image",
-            src: "/images/football/prediction.jpg",
-            alt: "Prediction result: FIT TO PLAY, recommended playing time 85.4 minutes, 5 of 6 conditions passed. A player profile on the left (name and nationality blurred) and a decision breakdown on the right where only the average injury history check fails at 57.5 days.",
-            caption: "A prediction for one player: fit, 85.4 minutes, 5 of 6 checks passed. Name and nationality blurred here.",
-            width: 980,
-            height: 673,
-          },
-          {
-            type: "image",
-            src: "/images/football/charts.jpg",
-            alt: "Four charts: pace distribution with the median marked, average injury days by position (defenders 79, forwards 78, midfielders 78, goalkeepers 73), a correlation heatmap, and Random Forest feature importance led by career minutes played.",
-            caption: "Dashboard charts. Career workload is the input the Random Forest relies on most.",
-            width: 980,
-            height: 663,
-          },
-        ],
-      },
-      {
-        id: "try",
-        title: "Try it",
-        content:
-          "Change the values to see how the app's 4-of-6 rule decides. This runs the rule in your browser, not the trained models.",
-        demo: "football-rule",
-      },
-      {
-        id: "code",
-        title: "Code",
-        content: "The whole app is one Streamlit file, app.py. Two excerpts, unedited:",
-        snippets: [
-          { file: "app.py", lang: "python", note: "the fit label: pass at least 4 of 6 checks", code: "def fitness_label(row):\n    c1 = row[\"season_days_injured\"] < 30\n    c2 = row[\"pace\"] > 60\n    c3 = row[\"physic\"] > 60\n    c4 = row[\"cumulative_minutes_played\"] < 8000\n    c5 = row[\"avg_days_injured_prev_seasons\"] < 20\n    c6 = row[\"work_rate_numeric\"] >= 2\n    return int(sum([c1, c2, c3, c4, c5, c6]) >= 4)" },
-          { file: "app.py", lang: "python", note: "the nine inputs every model sees", code: "features = [\"age\", \"pace\", \"physic\", \"fifa_rating\",\n            \"cumulative_minutes_played\", \"season_days_injured\",\n            \"avg_days_injured_prev_seasons\",\n            \"work_rate_numeric\", \"bmi\"]" },
-        ],
-      },
-    ],
-    connections: [],
   },
   {
     slug: "student-os",
@@ -408,8 +279,10 @@ export const projects: Project[] = [
       "One place for a student's attendance, timetable, tasks, notes, planner and grades, with Gemini-powered AI on top.",
     category: "software",
     status: "complete",
-    priority: 4,
+    priority: 6,
     startDate: "[PLACEHOLDER — NEED USER INPUT]",
+    stack: "Next.js · Express · Gemini API",
+    pictogram: "planner",
     tags: ["typescript", "nextjs", "react", "express", "postgresql", "gemini-api"],
     software: {
       language: "TypeScript",
@@ -488,7 +361,6 @@ export const projects: Project[] = [
         },
       },
     ],
-    connections: [],
   },
   {
     slug: "line-follower",
@@ -498,8 +370,9 @@ export const projects: Project[] = [
     tagline: "Competition-ready two-wheel robot that tracks a black line using two IR sensors and an Arduino Mega.",
     category: "hardware",
     status: "complete",
-    priority: 5,
+    priority: 3,
     startDate: "[PLACEHOLDER — NEED USER INPUT]",
+    pictogram: "line-robot",
     tags: ["arduino", "ir-sensors", "robotics"],
     hardware: {
       board: "Arduino Mega 2560",
@@ -539,6 +412,474 @@ export const projects: Project[] = [
         snippets: [{ file: "line_follower_illustrative.ino", lang: "cpp", note: "illustrative, not the original code", code: "// Illustrative sketch: the standard two-sensor logic,\n// written for this page. Not the original competition code.\n\nconst int LEFT_IR  = 2;   // IR module, left of the line\nconst int RIGHT_IR = 3;   // IR module, right of the line\n\n// Most IR modules read HIGH over the black line.\n// The threshold pot on each module has to be calibrated for the track.\nbool onLine(int pin) { return digitalRead(pin) == HIGH; }\n\nvoid loop() {\n  bool left  = onLine(LEFT_IR);\n  bool right = onLine(RIGHT_IR);\n\n  if (!left && !right)      drive(FORWARD, FORWARD); // line is between the sensors\n  else if (left && !right)  drive(STOP, FORWARD);    // drifted right: turn left\n  else if (!left && right)  drive(FORWARD, STOP);    // drifted left: turn right\n  else                      drive(STOP, STOP);       // both on black: end or junction\n}" }],
       },
     ],
-    connections: [],
+  },
+  {
+    slug: "mineguards",
+    short: "MineGuards",
+    domains: ["Disaster Management", "IoT", "Embedded Systems", "Machine Learning"],
+    title: "MineGuards — Mine Subsidence Early Warning",
+    tagline:
+      "Smart India Hackathon 2026 proposal: a low-cost mesh of ESP32 sensor nodes that watches coal-mine ground for subsidence and raises four-tier graded alerts.",
+    category: "hardware",
+    status: "proposal",
+    priority: 4,
+    startDate: "2026-09",
+    pictogram: "mine-node",
+    context: "Smart India Hackathon 2026 · Team MINEGUARDS (DES038) · Consolation prize, DES Pune University internal round",
+    tags: ["esp32", "esp-now", "raspberry-pi", "mpu6050", "lvdt", "gps", "isolation-forest", "lstm", "sih"],
+    hardware: {
+      board: "ESP32 (sensor node) · Raspberry Pi 4 (gateway)",
+      sensors: [
+        "MPU6050 IMU: tilt and vibration (I²C)",
+        "LVDT: ground displacement (ADC)",
+        "Crack-detection wire (GPIO)",
+        "NEO-6M GPS: node location (UART)",
+      ],
+      power: "18650 Li-ion with solar charging, deep-sleep cycling (proposed)",
+      communication: "ESP-NOW mesh, 2.4 GHz · MQTT uplink over Wi-Fi / 4G",
+    },
+    software: {
+      language: ["C / C++ (ESP32)", "Python"],
+      framework: "FastAPI · React + Leaflet.js (proposed)",
+      database: "SQLite at the gateway · PostgreSQL + TimescaleDB (proposed)",
+      mlModel: "Isolation Forest · Random Forest / XGBoost · LSTM (proposed)",
+    },
+    links: [],
+    sections: [
+      {
+        id: "problem",
+        title: "Problem",
+        content:
+          "Ground above underground coal-mine panels can subside with little visible warning. Surveys that check it periodically can miss the slow build-up that comes before a collapse.\n\n" +
+          "MineGuards was Team MINEGUARDS' answer to Smart India Hackathon 2026 problem statement SIH26025, \u201cAI-Enabled Low Cost Real Time Mine Subsidence Monitoring, Prediction and Early Warning System\u201d (Hardware category, Disaster Management theme). The team won the consolation prize (fourth place) in DES Pune University's internal round on 7 September 2026.",
+        media: [
+          {
+            type: "image",
+            src: "/images/mineguards/solution.jpg",
+            alt: "Proposal slide: MineGuards as a mesh of surface sensor nodes over underground coal-mine panels, linked by an ESP-NOW mesh to a Raspberry Pi edge gateway, an AI/ML engine and a GIS dashboard with four alert tiers: Normal, Watch, Warning and Critical.",
+            caption: "From the team's proposal deck: the idea in one slide.",
+            width: 1700,
+            height: 956,
+          },
+        ],
+      },
+      {
+        id: "design",
+        title: "Proposed design",
+        content:
+          "Battery- and solar-powered sensor nodes sit on the surface above the mine panels. Each ESP32 node measures tilt and vibration, ground displacement and crack growth, and knows its own position from GPS.\n\n" +
+          "The nodes talk to each other over ESP-NOW, which is built into the ESP32 and needs no router. A Raspberry Pi gateway collects their readings, stores them locally and raises alerts even when there is no internet connection. When a link is available, data goes on to a time-series database where machine-learning models look for anomalies and predict subsidence.\n\n" +
+          "Alerts are graded in four tiers, Normal, Watch, Warning and Critical, and reach operators and DGMS inspectors on a GIS dashboard, by SMS and by email.",
+        diagram: {
+          name: "mineguards",
+          alt: "MineGuards proposed architecture. ESP32 sensor nodes with an MPU6050 IMU, an LVDT, a crack-detection wire and a NEO-6M GPS form an ESP-NOW mesh. A Raspberry Pi 4 gateway aggregates the data, stores it in SQLite and raises edge alerts offline. When an uplink is available it sends data over MQTT to a PostgreSQL and TimescaleDB store, where Isolation Forest, Random Forest or XGBoost and LSTM models detect anomalies and predict subsidence. A GIS dashboard, SMS and email deliver four-tier alerts: Normal, Watch, Warning, Critical.",
+          caption: "Proposed architecture, restated from the team's deck. Not yet built end to end.",
+        },
+        media: [
+          {
+            type: "image",
+            src: "/images/mineguards/technical-approach.jpg",
+            alt: "Technical approach slide: sensor node with MPU6050, LVDT, crack-detection wire, NEO-6M GPS and ESP32; ESP-NOW mesh; Raspberry Pi 4 gateway with SQLite and edge alerts; cloud with TimescaleDB and ML models (Kalman filter, Isolation Forest, Random Forest or XGBoost, LSTM); and a GIS dashboard with four alert tiers.",
+            caption: "Technical approach slide from the deck.",
+            width: 1700,
+            height: 956,
+          },
+        ],
+      },
+      {
+        id: "feasibility",
+        title: "Feasibility",
+        content:
+          "Every part of the node is off the shelf, and the software stack is open source. The deck estimates \u20b91,500\u20132,200 per proof-of-concept node, with ESP-NOW removing the need for a separate radio module.\n\n" +
+          "It also names the main risks and how to handle them: repeater nodes for ESP-NOW's roughly 200\u2013300 m line-of-sight range, deep sleep and solar charging for remote power, multi-sensor fusion to keep false alarms down, and IP65 enclosures for dust and moisture.",
+        media: [
+          {
+            type: "image",
+            src: "/images/mineguards/feasibility.jpg",
+            alt: "Feasibility slide: off-the-shelf hardware, fully open-source stack, progressive AI, weeks of unattended operation and modular architecture; an estimated cost of 1,500 to 2,200 rupees per proof-of-concept node; a table of risks and mitigations; and a six-step pathway from prototype build to multi-coalfield rollout.",
+            caption: "Feasibility, risks and the development pathway, from the deck.",
+            width: 1700,
+            height: 956,
+          },
+        ],
+      },
+      {
+        id: "status",
+        title: "Status",
+        content:
+          "MineGuards is a proposal. Early bench tests of the sensor node, with an ESP32 and a few of the sensors, have started. This page will grow as the hardware does.",
+      },
+    ],
+  },
+  {
+    slug: "athleteguard-ai",
+    short: "AthleteGuard AI",
+    domains: ["Machine Learning", "Explainable AI", "Sports Analytics", "Software Development"],
+    title: "AthleteGuard AI",
+    tagline:
+      "Readiness monitoring for football sports-science staff: calibrated three-day readiness-dip estimates with uncertainty, SHAP explanations and results reported honestly on held-out data.",
+    category: "software",
+    status: "complete",
+    priority: 5,
+    startDate: "[PLACEHOLDER — NEED USER INPUT]",
+    stack: "React · FastAPI · XGBoost · SHAP",
+    pictogram: "readiness",
+    context: "Two versions: v1 on real SoccerMon data · 2.0 on a fully synthetic season",
+    tags: ["python", "fastapi", "react", "typescript", "xgboost", "shap", "mapie", "sqlite"],
+    software: {
+      language: ["Python", "TypeScript"],
+      framework: "React · FastAPI",
+      database: "SQLite",
+      mlModel: "Logistic regression · XGBoost · sigmoid calibration · MAPIE · SHAP",
+      features: [
+        "Squad overview with Alert / Watch / Routine status",
+        "Per-player SHAP explanation",
+        "Check-in and what-if sandbox",
+        "Season replay with explicit outcome reveal",
+        "2D / 3D tactics board",
+        "Model lab with held-out results",
+      ],
+    },
+    links: [
+      { label: "GitHub · v1", url: "https://github.com/Sanjyotcodes/AthleteGuard_AI_v1" },
+      { label: "GitHub · 2.0", url: "https://github.com/Sanjyotcodes/AthleteGuard_AI_2.0_Synthetic" },
+    ],
+    sections: [
+      {
+        id: "overview",
+        title: "Overview",
+        content:
+          "Each morning, a football club's sports-science staff need to know which players may be heading for a dip in readiness. AthleteGuard AI estimates, for every player, the chance that their self-reported readiness falls at least one standard deviation below their own 28-day average on one of the next three days. It uses only data recorded before that morning.\n\n" +
+          "Each estimate comes with a calibrated probability, an uncertainty set, an Alert, Watch or Routine status and a SHAP explanation of what pushed it up or down. The app is a decision-support research prototype, not a diagnosis or a medical clearance, and it says so on every screen.\n\n" +
+          "It grew out of Sanjyot's earlier Football Fitness & Injury Risk Predictor and continues that work in two versions.",
+        media: [
+          {
+            type: "image",
+            src: "/images/athleteguard/v2-squad-overview.jpg",
+            alt: "AthleteGuard AI 2.0 squad overview: a dark green sidebar with Squad overview, Athletes, Tactics board, Check-in and what-if, Review queue, Season replay, Model lab and Dataset and methods; banners stating demonstration data and that it is a decision-support research prototype; and status cards for Alert, Watch, Routine monitoring and Not enough data.",
+            caption: "Squad overview (2.0, synthetic season). Every screen carries the demonstration-data and research-prototype notices.",
+            width: 1440,
+            height: 900,
+          },
+        ],
+      },
+      {
+        id: "versions",
+        title: "v1 and 2.0",
+        content:
+          "Version 1 is built on real data: the public SoccerMon dataset (Midoglu et al., 2024, CC BY 4.0), with 50 athletes and 17,008 wellness rows. Models were trained, calibrated and then locked before they were tested on a later season and on a second team.\n\n" +
+          "Version 2.0 runs on a fully synthetic 2025/26 season: 500 fictional players in 21 fictional teams. A deterministic day-by-day simulator generates fixtures, training, wellness answers, injuries and illness, using only aggregate statistics from public data. 2.0 also adds an experimental seven-day new-injury score.",
+        media: [
+          {
+            type: "image",
+            src: "/images/athleteguard/v1-shap-explanation.jpg",
+            alt: "Version 1 athlete analysis: a SHAP chart titled What influenced the model, listing ten features such as sleep quality count over 28 days and readiness mean over 28 days, with red bars pushing the output up and blue bars pulling it down, and a line stating that the base value plus all contributions equals the model output.",
+            caption: "v1: the SHAP explanation for one player, in raw log-odds.",
+            width: 1176,
+            height: 990,
+          },
+          {
+            type: "image",
+            src: "/images/athleteguard/v2-readiness-trend.jpg",
+            alt: "Version 2.0 overview charts: squad readiness over the last four weeks as a line chart, and a donut showing 18 of 24 players scored with an average three-day dip chance of 38 percent, above a histogram of players by chance band.",
+            caption: "2.0: four-week squad readiness and who could be scored this morning.",
+            width: 1440,
+            height: 900,
+          },
+        ],
+      },
+      {
+        id: "results",
+        title: "Results",
+        content:
+          "Both versions lock their models before testing and publish what they measured, including targets they missed.\n\n" +
+          "On real data (v1), discrimination stayed close to 0.56 AUROC, below the 0.70 research target, and the strict Alert policy produced no Alerts on the held-out cohorts. Thresholds were not changed after testing to make the demo look better.\n\n" +
+          "On the synthetic season (2.0) the readiness model reached 0.669 and 0.659 AUROC on its two held-out cohorts. Those numbers describe the simulator, not real athletes.",
+        table: {
+          caption: "Readiness-dip model, AUROC on held-out data (from each repository's README and summary)",
+          columns: ["Version", "Held-out cohort", "AUROC", "Data"],
+          rows: [
+            ["v1", "Team A, 2021 (later season)", "0.560", "Real · SoccerMon"],
+            ["v1", "Team B, 2020–21 (second team)", "0.564", "Real · SoccerMon"],
+            ["2.0", "Temporal holdout", "0.669", "Synthetic"],
+            ["2.0", "External teams", "0.659", "Synthetic"],
+            ["Target", "", "\u2265 0.70", ""],
+          ],
+        },
+        media: [
+          {
+            type: "image",
+            src: "/images/athleteguard/v2-model-lab.jpg",
+            alt: "Model lab in version 2.0: a probability-calibration plot with points close to the diagonal (slope 0.98, intercept 0.12) and an ROC curve with a 95 percent bootstrap interval of 0.660 to 0.677.",
+            caption: "2.0 model lab: calibration and ROC curve, labelled as measured on simulated players.",
+            width: 1440,
+            height: 900,
+          },
+        ],
+      },
+      {
+        id: "interface",
+        title: "Interface",
+        content:
+          "Beyond the squad overview, staff can open a player's history, try a check-in or a what-if change without touching recorded data, step through the season day by day with future outcomes hidden until they press Reveal, and plan a line-up on a 2D or 3D tactics board.",
+        media: [
+          {
+            type: "image",
+            src: "/images/athleteguard/v2-tactics-3d.jpg",
+            alt: "Tactics board in 3D: a green football pitch in perspective with empty formation slots for a 4-3-3, beside a panel explaining how to fill a slot.",
+            caption: "Tactics board in 3D (2.0).",
+            width: 1440,
+            height: 900,
+          },
+          {
+            type: "image",
+            src: "/images/athleteguard/v2-season-replay.jpg",
+            alt: "Season replay: a frozen-model banner dated 15 April 2026 with Previous day and Next day buttons, a snapshot selector for one player, and a readiness-decline card showing a 60.1 percent calibrated probability with a Watch label.",
+            caption: "Season replay: step through days with the outcome hidden until revealed.",
+            width: 1440,
+            height: 900,
+          },
+        ],
+      },
+      {
+        id: "architecture",
+        title: "Architecture",
+        content:
+          "A React front end talks to a FastAPI back end. Training scripts build features from past-only data, fit and calibrate the models and lock them with hashes before evaluation. SQLite keeps check-ins, prediction snapshots and staff review notes.",
+        diagram: {
+          name: "athleteguard",
+          alt: "AthleteGuard AI architecture. Data, either the real SoccerMon subjective archive for v1 or the synthetic season simulator for 2.0, goes through past-only feature engineering into model training: logistic regression and XGBoost, sigmoid calibration and MAPIE conformal sets, locked with hashes before held-out evaluation. A FastAPI back end serves the locked models and SHAP explanations, stores check-ins, snapshots and review notes in SQLite, and feeds a React front end with the squad overview, athlete profiles, check-in sandbox, season replay, tactics board and model lab.",
+        },
+      },
+    ],
+  },
+  {
+    slug: "talentbridge",
+    short: "TalentBridge",
+    domains: ["Database Systems", "Software Development", "Data Visualisation"],
+    title: "Talent Bridge",
+    tagline:
+      "Student talent and scholarship management system on MySQL: nine tables in third normal form, a single-query eligibility check, and a Developer Mode that shows the SQL behind every page.",
+    category: "software",
+    status: "complete",
+    priority: 7,
+    startDate: "[PLACEHOLDER — NEED USER INPUT]",
+    stack: "Flask · MySQL · Chart.js",
+    pictogram: "database",
+    context: "DBMS mini project · B.Tech ECE, DES Pune University",
+    tags: ["python", "flask", "mysql", "sql", "bootstrap", "chart.js"],
+    software: {
+      language: ["Python", "SQL", "JavaScript"],
+      framework: "Flask · Bootstrap 5 · Chart.js",
+      database: "MySQL 8 · 9 tables, 3NF",
+      features: [
+        "Students, institutions, competitions and achievements",
+        "Certificates and verification",
+        "Scholarships and applications",
+        "Reports and dashboard charts",
+        "Developer Mode: SQL for every page",
+      ],
+    },
+    links: [{ label: "GitHub", url: "https://github.com/Sanjyotcodes/TalentBridge" }],
+    sections: [
+      {
+        id: "overview",
+        title: "Overview",
+        content:
+          "Talent Bridge records students' talents and achievements across 16 domains, from academics and robotics to music and sport, and connects students to scholarships they qualify for.\n\n" +
+          "Everything lives in MySQL. Every action in the browser is a real SQL statement, so a record added in the web app can be shown straight away with a SELECT in the MySQL command line.",
+        media: [
+          {
+            type: "image",
+            src: "/images/talentbridge/dashboard.jpg",
+            alt: "Talent Bridge dashboard: a navy sidebar with Dashboard, Students, Institutions, Talent Categories, Competitions, Achievements, Certificates, Scholarships, Applications and Reports; six count cards; a bar chart of achievements per talent category; a donut of scholarship application status; a line chart of achievements over time; and a bar chart of students per institution.",
+            caption: "Dashboard, running on the project's sample data. Every number comes from a SQL query.",
+            width: 1440,
+            height: 900,
+          },
+        ],
+      },
+      {
+        id: "database",
+        title: "Database design",
+        content:
+          "Nine tables in third normal form: names such as an institution or a competition are stored once and found with JOINs. Foreign keys and CHECK constraints guard the data. Deleting a student removes their achievements, certificates and applications (CASCADE); institutions, categories and competitions can't be deleted while something still uses them (RESTRICT), and the app explains why instead of failing.",
+        table: {
+          caption: "Tables, from sql/schema.sql",
+          columns: ["Table", "Holds", "Key relationship"],
+          rows: [
+            ["users", "Login accounts, hashed passwords, roles", "Optional link to a student"],
+            ["institutions", "Schools, colleges, universities", "1 : M students"],
+            ["students", "Student profiles", "M : 1 institution"],
+            ["talent_categories", "The 16 talent domains", "1 : M competitions, scholarships"],
+            ["competitions", "Competitions", "M : 1 category"],
+            ["achievements", "A student's result in a competition", "Student \u00d7 competition, verified flag"],
+            ["certificates", "One certificate per achievement", "1 : 1 achievement (UNIQUE)"],
+            ["scholarships", "Scholarships, minimum CGPA, deadline", "Optional category"],
+            ["scholarship_applications", "Who applied for what", "Student M : N scholarship, UNIQUE pair"],
+          ],
+        },
+      },
+      {
+        id: "eligibility",
+        title: "Eligibility",
+        content:
+          "A student can apply for a scholarship only if it is open, its deadline hasn't passed, the student's CGPA meets the minimum, and, when the scholarship belongs to a talent category, the student has at least one achievement in it. All of that is one SQL query.",
+        snippets: [
+          {
+            file: "routes/applications.py",
+            lang: "python",
+            note: "ELIGIBLE_SQL: the whole eligibility rule in one query (excerpt)",
+            code: "ELIGIBLE_SQL = \"\"\"\n    SELECT sc.scholarship_id, sc.name, sc.provider, sc.amount, sc.min_cgpa, sc.deadline,\n           tc.name AS category_name,\n           EXISTS (SELECT 1 FROM scholarship_applications ap\n                   WHERE ap.student_id = st.student_id\n                     AND ap.scholarship_id = sc.scholarship_id) AS already_applied\n    FROM scholarships sc\n    JOIN students st ON st.student_id = %s\n    LEFT JOIN talent_categories tc ON tc.category_id = sc.category_id\n    WHERE sc.status = 'Open'\n      AND sc.deadline >= CURDATE()\n      AND st.cgpa >= sc.min_cgpa\n      AND (sc.category_id IS NULL\n           OR EXISTS (SELECT 1\n                      FROM achievements a\n                      JOIN competitions c ON c.competition_id = a.competition_id\n                      WHERE a.student_id = st.student_id\n                        AND c.category_id = sc.category_id))",
+          },
+        ],
+      },
+      {
+        id: "interface",
+        title: "Interface",
+        content:
+          "Developer Mode is built for the viva: switch it on and every page lists the SQL it just ran, so the examiner sees the query behind each screen.",
+        media: [
+          {
+            type: "image",
+            src: "/images/talentbridge/developer-mode-sql.jpg",
+            alt: "Top Students report with Developer Mode on: a ranked table of ten students with institution, achievements and total points, above a panel titled SQL executed for this page showing the SELECT with JOINs, GROUP BY, ORDER BY total points and LIMIT 10.",
+            caption: "Developer Mode on the Top Students report: the query appears under the result.",
+            width: 1440,
+            height: 900,
+          },
+          {
+            type: "image",
+            src: "/images/talentbridge/student-profile.jpg",
+            alt: "A student profile with contact details, CGPA and total points, a table of achievements and certificates with level, result, points and verification status, and the student's scholarship applications.",
+            caption: "A student profile: achievements, certificates and applications in one place.",
+            width: 1440,
+            height: 900,
+          },
+          {
+            type: "image",
+            src: "/images/talentbridge/scholarship-distribution.jpg",
+            alt: "Scholarship distribution report: total amount approved and a table of scholarships with status, award amount, applications, approvals and amount approved.",
+            caption: "Scholarship distribution report.",
+            width: 1440,
+            height: 900,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "tapo",
+    short: "Tapo",
+    domains: ["Fintech", "Product Design", "Interactive Web"],
+    title: "Tapo — Tap-to-Pay for Children",
+    tagline:
+      "Concept for a phone-free, parent-controlled tap-to-pay card for children aged 8 to 16, with a 49-second explainer film, a working two-sided simulator and a full business case.",
+    category: "software",
+    status: "complete",
+    priority: 8,
+    startDate: "2026",
+    stack: "HTML · CSS · JS · GSAP",
+    pictogram: "tap-card",
+    context: "Finance Minor company proposal · 2026",
+    tags: ["html", "css", "javascript", "gsap", "fintech"],
+    software: {
+      language: ["HTML", "CSS", "JavaScript"],
+      framework: "GSAP · no framework, no build step",
+      features: [
+        "49-second scripted explainer film",
+        "Two-sided simulator: child at the shop, parent's app",
+        "Approval limit, daily and monthly caps, category blocks",
+        "Scrubbable \u201ca day with Tapo\u201d use cases",
+        "Business case: market, unit economics, roadmap",
+      ],
+    },
+    links: [{ label: "GitHub", url: "https://github.com/Sanjyotcodes/Tappo" }],
+    sections: [
+      {
+        id: "concept",
+        title: "Concept",
+        content:
+          "Most children's payment apps need a phone, and many children between 8 and 16 don't carry one. Tapo is a tap-to-pay card instead: the child just taps it. The parent funds the account, sets limits, approves bigger purchases and freezes a lost card from the Tapo app. A ring and a keychain are planned as later devices.\n\n" +
+          "Sanjyot designed and built the concept site as his Finance Minor company proposal. All financial figures on it are illustrative, and no real payments are made.",
+        media: [
+          {
+            type: "image",
+            src: "/images/tapo/hero.jpg",
+            alt: "Tapo concept site hero: the headline Independence, one tap at a time, a short description, Watch the film and Try the prototype buttons, and an illustration of a blue Tapo card tapping a payment terminal showing 150 rupees at the school canteen.",
+            caption: "The concept site. Click the card to tap it on the terminal.",
+            width: 1440,
+            height: 900,
+          },
+        ],
+      },
+      {
+        id: "film",
+        title: "The film",
+        content:
+          "A 49-second scripted explainer film, animated entirely with GSAP, follows Aarav and his mum through a month of pocket money, with chapters, play and pause, and scrubbing.",
+        media: [
+          {
+            type: "video",
+            src: "/video/tapo-film.mp4",
+            srcWebm: "/video/tapo-film.webm",
+            poster: "/video/tapo-film-poster.jpg",
+            alt: "Silent 19-second excerpt of the Tapo film: the Tapo logo, then Aarav, aged 9, who has no phone; his mum adds 2,000 rupees in the Tapo app; Aarav gets a Tapo card with no app, login or PIN.",
+            caption: "The first 19 seconds of the film, recorded from the site (no sound).",
+            width: 960,
+            height: 540,
+          },
+        ],
+      },
+      {
+        id: "simulator",
+        title: "Simulator",
+        content:
+          "The simulator plays both sides at once. On the left the child picks something at a shop and taps the card; on the right is the parent's app with balance, top-ups, an approval limit, daily and monthly caps, category blocks, a 30-second approval timer, and freeze and replace.\n\n" +
+          "Every tap runs the same six checks in order and explains exactly why a purchase was approved, declined or sent to the parent.",
+        media: [
+          {
+            type: "image",
+            src: "/images/tapo/simulator.jpg",
+            alt: "The two-sided simulator: on the left the child's shop with items such as school canteen and stationery, a payment terminal and the Tapo card; on the right the parent's Tapo app on a phone showing a 2,000 rupee balance and spending limits.",
+            caption: "Try it yourself: the child at the shop and the parent's app, side by side.",
+            width: 1440,
+            height: 900,
+          },
+          {
+            type: "image",
+            src: "/images/tapo/day.jpg",
+            alt: "A day with Tapo: a clock scrubber from 7 am to 10 pm, a timeline of purchases such as bus fare and school canteen marked approved, and the parent's phone lock screen filling with notifications.",
+            caption: "A day with Tapo: scrub the clock to see each tap land on the parent's phone.",
+            width: 1440,
+            height: 900,
+          },
+        ],
+        snippets: [
+          {
+            file: "js/prototype.js",
+            lang: "javascript",
+            note: "the checks every tap runs, in order (excerpt)",
+            code: "const tests = [\n  () => S.frozen ? `This ${S.device} is frozen. Unfreeze it in the Card tab, or order a replacement.` : null,\n  () => S.blocked[it.cat] ? `The parent has blocked ${CATS[it.cat]} in Limits.` : null,\n  () => it.a > S.balance ? `Not enough balance: ${inr(S.balance)} left for a ${inr(it.a)} purchase. Add money on the Home tab.` : null,\n  () => S.spentToday + it.a > S.daily ? `This would take today's spending to ${inr(S.spentToday + it.a)}, over the ${inr(S.daily)} daily cap.` : null,\n  () => S.spentMonth + it.a > S.monthly ? `This would cross the ${inr(S.monthly)} monthly cap.` : null\n];",
+          },
+        ],
+      },
+      {
+        id: "business",
+        title: "Business case",
+        content:
+          "The proposal closes with a business case: market sizing, competition, revenue model, unit economics, a three-year projection, funding, risks and a roadmap. Every figure is marked as an illustrative planning assumption for a classroom project, not observed data.",
+        media: [
+          {
+            type: "image",
+            src: "/images/tapo/business.jpg",
+            alt: "The business case section: a warning that all figures are illustrative planning assumptions, a menu of market size, competition, revenue model, unit economics, projection, funding, risk and roadmap, and nested TAM, SAM and SOM circles.",
+            caption: "The business case, with its illustrative-figures notice.",
+            width: 1440,
+            height: 900,
+          },
+        ],
+      },
+    ],
   },
 ];

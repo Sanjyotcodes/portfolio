@@ -229,7 +229,7 @@ export function PixelIntro() {
           e.stopPropagation();
           finishRef.current();
         }}
-        className="absolute bottom-6 right-6 rounded-md border border-border bg-bg-surface px-3 py-1.5 text-sm text-text-muted transition-colors hover:text-text-primary"
+        className="absolute bottom-6 right-6 border border-border bg-bg-surface px-3 py-1.5 text-sm text-text-muted transition-colors hover:text-text-primary"
       >
         Skip intro
       </button>

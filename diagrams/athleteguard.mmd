@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph data["Data"]
+    direction TB
+    REAL["v1 · SoccerMon<br/>real, 50 athletes"]
+    SYN["2.0 · season simulator<br/>500 fictional players"]
+    REAL ~~~ SYN
+  end
+  FEAT["Past-only features<br/>wellness + load"]
+  subgraph train["Train, then lock"]
+    direction TB
+    MOD["Logistic regression<br/>XGBoost"]
+    CAL["Sigmoid calibration<br/>MAPIE sets"]
+    LOCK["Locked with hashes<br/>before testing"]
+    MOD --> CAL --> LOCK
+  end
+  subgraph app["App"]
+    direction TB
+    API["FastAPI<br/>scores + SHAP"]
+    UI["React app<br/>squad · replay · tactics"]
+    DB[("SQLite<br/>check-ins · notes")]
+    API --> UI
+    API --> DB
+  end
+  data --> FEAT --> train
+  train -- "locked models" --> app
+
+  class REAL,SYN,DB data
+  class FEAT,MOD,CAL,LOCK,API sw
+  class UI out

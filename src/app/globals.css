@@ -1,63 +1,74 @@
 @import "tailwindcss";
 
 /* ============================================
-   "Drafting paper" palette
-   Cool vellum background, navy ink, PCB solder-mask green for hardware
-   and primary actions, schematic blue for software.
+   "Datasheet" theme
+   Printed engineering paper: warm paper, black ink, thin rules and numbered
+   sections like a component datasheet. Board green marks hardware, print
+   blue marks software, one signal orange for references and small marks.
    ============================================ */
-
 @theme {
-  /* Surfaces */
-  --color-bg-deep: #eff2f5; /* page: drafting vellum */
-  --color-bg-surface: #ffffff; /* cards, panels */
-  --color-bg-elevated: #e4e9ee; /* hover, inputs */
+  /* Paper */
+  --color-bg-deep: #f4f1ea; /* page */
+  --color-bg-surface: #fbf9f4; /* sheets, cards */
+  --color-bg-elevated: #ebe6da; /* chips, hover */
 
   /* Ink */
-  --color-text-primary: #15202c;
-  --color-text-muted: #546173;
+  --color-text-primary: #111111;
+  --color-text-muted: #57534c;
 
   /* Accents */
-  --color-accent-primary: #0e5c46; /* PCB green: hardware, primary actions */
-  --color-accent-secondary: #2453a6; /* schematic blue: software */
-  --color-accent-code: #3b4757; /* graphite: both, small technical marks */
-  --color-accent-link: #0e5c46;
+  --color-accent-primary: #1f5a44; /* board green: hardware, primary actions */
+  --color-accent-secondary: #2d4fd6; /* print blue: software */
+  --color-accent-code: #b8361d; /* signal orange: refs and small marks */
+  --color-accent-link: #1f5a44;
 
-  /* Lines */
-  --color-border: #d3dae2;
-  --color-border-hover: #a9b4c1;
+  /* Rules */
+  --color-border: #d9d3c6;
+  --color-border-hover: #a89f8c;
 
   /* Status */
-  --color-success: #11673d;
+  --color-success: #1f6b3f;
   --color-danger: #b42318;
 
   /* Type */
-  --font-sans: var(--font-plex-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter-tight), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
-/* Dark islands (terminal window, circuit board): same token names, dark values. */
+/* Dark islands (terminal window, boards, code): same token names, dark values. */
 .dark-scope {
-  --color-bg-deep: #0f141a;
-  --color-bg-surface: #161c24;
-  --color-bg-elevated: #1f2731;
-  --color-text-primary: #e6eaef;
-  --color-text-muted: #98a4b3;
-  --color-accent-primary: #63d1a5;
-  --color-accent-secondary: #93b6f5;
-  --color-accent-code: #e2c27d;
-  --color-accent-link: #93b6f5;
-  --color-border: #2a3440;
-  --color-border-hover: #3c4856;
-  --color-success: #63d1a5;
+  --color-bg-deep: #0f1114;
+  --color-bg-surface: #16191e;
+  --color-bg-elevated: #1f242b;
+  --color-text-primary: #ecebe6;
+  --color-text-muted: #a19c92;
+  --color-accent-primary: #7fd0a6;
+  --color-accent-secondary: #93abff;
+  --color-accent-code: #f0b56a;
+  --color-accent-link: #93abff;
+  --color-border: #2c3038;
+  --color-border-hover: #454b55;
+  --color-success: #7fd0a6;
   --color-danger: #ff8f8f;
 }
 
 /* ============================================
    Base
    ============================================ */
-
 html {
   scroll-behavior: smooth;
+}
+
+/* Lenis drives scrolling when it is running. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -77,6 +88,7 @@ body {
   background-color: var(--color-bg-deep);
   color: var(--color-text-primary);
   font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -87,10 +99,9 @@ body {
   left: 1rem;
   z-index: 100;
   padding: 0.5rem 1rem;
-  background: var(--color-accent-primary);
-  color: #fff;
+  background: var(--color-text-primary);
+  color: var(--color-bg-surface);
   font-weight: 600;
-  border-radius: 0 0 0.5rem 0.5rem;
   transition: top 0.2s;
 }
 .skip-to-content:focus {
@@ -106,15 +117,43 @@ body {
 }
 
 ::selection {
-  background-color: #cfe3da;
+  background-color: #f3d3c6;
   color: var(--color-text-primary);
+}
+
+/* Datasheet section number, e.g. "§ 2.0". */
+.sheet-no {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-accent-code);
+}
+
+/* Software board: each module's status LED breathes slowly. */
+@keyframes bd-led {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.bd-led {
+  animation: bd-led 2.4s ease-in-out infinite;
+}
+
+/* A fine ruled line used between datasheet sections. */
+.rule-top {
+  border-top: 1px solid var(--color-text-primary);
 }
 
 /* ============================================
    Intro overlay (home page)
    Shown by default so the hero never flashes first; hidden before paint
-   for returning visitors, reduced motion, or no JavaScript.
-   A CSS failsafe removes it after 7 s even if scripts fail.
+   for returning visitors, reduced motion, or no JavaScript. A CSS failsafe
+   removes it after 7 s even if scripts fail.
    ============================================ */
 .intro-overlay {
   animation: intro-failsafe 0s linear 7s forwards;
@@ -133,18 +172,19 @@ html[data-intro="skip"] .intro-overlay {
    Code blocks (Shiki, highlighted at build time)
    ============================================ */
 :root {
-  --shiki-foreground: #e6eaef;
-  --shiki-background: #111821;
-  --shiki-token-keyword: #6fcfa6;
-  --shiki-token-function: #93b6f5;
-  --shiki-token-string: #e2c27d;
-  --shiki-token-string-expression: #e2c27d;
-  --shiki-token-constant: #f0a3b4;
-  --shiki-token-parameter: #e6eaef;
-  --shiki-token-comment: #8693a3;
-  --shiki-token-punctuation: #a3aebb;
-  --shiki-token-link: #93b6f5;
+  --shiki-foreground: #ecebe6;
+  --shiki-background: #15181c;
+  --shiki-token-keyword: #7fd0a6;
+  --shiki-token-function: #93abff;
+  --shiki-token-string: #f0b56a;
+  --shiki-token-string-expression: #f0b56a;
+  --shiki-token-constant: #f3a7b8;
+  --shiki-token-parameter: #ecebe6;
+  --shiki-token-comment: #8d887e;
+  --shiki-token-punctuation: #b3ada2;
+  --shiki-token-link: #93abff;
 }
+
 .code-block pre {
   overflow-x: auto;
   padding: 1rem 1.25rem;
@@ -164,10 +204,10 @@ html[data-intro="skip"] .intro-overlay {
     --color-text-primary: #111111;
     --color-text-muted: #444444;
     --color-border: #cccccc;
-    --color-accent-primary: #0e5c46;
-    --color-accent-secondary: #2453a6;
+    --color-accent-primary: #1f5a44;
+    --color-accent-secondary: #2d4fd6;
     --color-accent-code: #333333;
-    --color-accent-link: #0e5c46;
+    --color-accent-link: #1f5a44;
   }
   body {
     background: #ffffff;

@@ -1,6 +1,6 @@
 # MASTER PROMPT — Sanjyot Deshpande // Engineering OS Portfolio
 
-> Last updated: 2026-10-01 (Phases 0–12 + 16 built; content pending Batch 2)
+> Last updated: 2026-12-21 (Phase 2 redesign: Datasheet theme, two boards, new projects, achievements)
 
 ---
 
@@ -249,6 +249,15 @@ Derived counts — total projects, sensors used, boards used, etc. **All numbers
 - 2026-10-08 · Hero: dot-grid background removed (looked generic). Replaced by an oscilloscope (src/components/hero-scope.tsx) showing simulated signals from hardware in his projects: motor PWM (490 Hz), HC-SR04 echo (58 µs/cm, as in Seacure.ino), a 115200 8N1 UART frame spelling SANJYOT, and an IR sensor on A0. Channel buttons, pointer probe, auto-cycles until used, static under reduced motion, pauses off-screen.
 - 2026-10-08 · Project Board page: board framed like an EDA tool — one-line field toolbar, inspector strip under the board (selected chip, fields, connected chips, Open), docked to the bottom of the screen on phones. "Featured projects" cards replaced by a Project index whose refs (U1…) match the chips.
 - 2026-10-08 · Architecture diagrams moved to Mermaid: sources in /diagrams/*.mmd (optional <name>.tall.mmd for phones), rendered to inline SVG by scripts/render-diagrams.mjs and committed in src/diagrams, so visitors never download Mermaid. Diagrams only restate facts already on the site. `flow` steps removed from the data model; sections use `diagram: { name, alt, caption }`. Expand button opens the diagram full screen. Mermaid quirk: a subgraph with no internal links is drawn across its stated direction.
+
+## PHASE 2 (2026-12-21)
+
+- Theme "Datasheet" replaces "Drafting paper": paper #f4f1ea / sheet #fbf9f4, ink #111111 / #57534c, board green #1f5a44 (hardware), print blue #2d4fd6 (software), signal orange #b8361d (refs, section numbers). Inter Tight (local variable font) + IBM Plex Mono. Square corners, ruled lines, numbered sections (§ 1…). All text pairs pass WCAG AA.
+- Home is "Two boards. One bridge." (src/components/boards/two-boards.tsx): hardware chips on the PCB (unchanged colours), software modules on a dark systems board. Projects are independent blocks with their own little circuits; nothing is wired to anything else except SEACURE → J1 → USB cable → predict.py (its real serial link). Rough.js draws the hand-written note on the cable. GSAP (ScrollTrigger, DrawSVG, MotionPath) draws the boards in; Motion handles reveals; Lenis smooth-scrolls (off under reduced motion).
+- Hero: 3D PCB (React Three Fiber + drei, src/components/hero/pcb-scene.tsx) on desktop with motion allowed; the oscilloscope everywhere else. three.js loads lazily, after idle.
+- Football Fitness replaced by AthleteGuard AI (v1 real SoccerMon + 2.0 synthetic, one project); /projects/football-injury 308-redirects to /projects/athleteguard-ai. New: TalentBridge (DBMS), Tapo (fintech, Finance Minor), MineGuards (SIH 2026 proposal, hardware). Screenshots taken by running each repo locally; Tapo film clip recorded from its site.
+- Achievements page + home section: CIIAR On-Job Training (26 May–26 Jun 2026, SEACURE) and SIH 2026 internal-round consolation prize (4th, 7 Sep 2026). Certificates shown with PRN hidden. Leadership: Robo Club founding president; Navonmesh coordinator (registration 2025, Robo Race 2026).
+- Proposals (status "proposal") stay out of lab inventories.
 
 ## INFORMATION STILL NEEDED
 

@@ -21,7 +21,7 @@ export function ProjectCard({ project, maxDomains = 4 }: { project: CardProject;
   return (
     <SpotlightLink
       href={`/projects/${project.slug}`}
-      className="flex h-full flex-col rounded-xl border border-border bg-bg-surface p-6 transition-colors hover:border-border-hover"
+      className="flex h-full flex-col border border-border bg-bg-surface p-6 transition-colors hover:border-border-hover"
     >
       <div className="flex items-center justify-between gap-3">
         <Badge variant={project.category}>{categoryLabel[project.category]}</Badge>

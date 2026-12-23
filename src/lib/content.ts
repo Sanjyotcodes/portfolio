@@ -34,12 +34,29 @@ export const statusLabel: Record<Project["status"], string> = {
   complete: "Complete",
   "in-progress": "In progress",
   planned: "Planned",
+  proposal: "Proposal",
 };
+
+/** Left board: hardware and hardware + software projects, by priority. */
+export function hardwareProjects(): Project[] {
+  return sortedProjects().filter((p) => p.category !== "software");
+}
+
+/** Right board: software projects, by priority. */
+export function softwareProjects(): Project[] {
+  return sortedProjects().filter((p) => p.category === "software");
+}
+
+/** Board reference: U1… on the PCB, S1… on the systems board. */
+export function boardRef(p: Project): string {
+  const list = p.category === "software" ? softwareProjects() : hardwareProjects();
+  return `${p.category === "software" ? "S" : "U"}${list.findIndex((q) => q.slug === p.slug) + 1}`;
+}
 
 export const contact = {
   name: "Sanjyot Deshpande",
   tagline: "Hardware by instinct. Software by intent.",
-  role: "Third-year ECE (AI/ML) · DES Pune University",
+  role: "B.Tech Electronics & Computer Engineering (AI/ML), third year · DES Pune University",
   email: "sanjyot.deshpande2006@gmail.com",
   linkedin: "https://www.linkedin.com/in/sanjyot-deshpande-86a69730a/",
   github: "https://github.com/Sanjyotcodes",

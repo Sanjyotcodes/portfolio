@@ -1,0 +1,29 @@
+flowchart LR
+  NODE["ESP32 sensor node<br/>MPU6050: tilt + vibration<br/>LVDT: displacement<br/>crack wire · NEO-6M GPS"]
+  subgraph field["At the mine"]
+    direction TB
+    MESH["ESP-NOW mesh<br/>2.4 GHz · no router"]
+    GW["Raspberry Pi 4 gateway<br/>SQLite · works offline"]
+    MESH --> GW
+  end
+  subgraph cloud["When a link is available"]
+    direction TB
+    DB["PostgreSQL<br/>+ TimescaleDB"]
+    ML["Isolation Forest<br/>RF / XGBoost · LSTM"]
+    DB --> ML
+  end
+  subgraph warn["Alerts"]
+    direction TB
+    ALERT{"Normal · Watch<br/>Warning · Critical"}
+    OUT["GIS dashboard<br/>SMS · email"]
+    ALERT --> OUT
+  end
+  NODE --> field
+  field -- "MQTT" --> cloud
+  cloud --> warn
+  field -. "edge alert, offline" .-> warn
+
+  class NODE,MESH,GW hw
+  class DB,ML sw
+  class ALERT decide
+  class OUT out

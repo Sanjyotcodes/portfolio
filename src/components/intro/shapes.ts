@@ -144,9 +144,9 @@ export interface Stage {
   color: [number, number, number];
 }
 
-const GREEN: [number, number, number] = [14, 92, 70];
-const BLUE: [number, number, number] = [36, 83, 166];
-export const INK: [number, number, number] = [21, 32, 44];
+const GREEN: [number, number, number] = [31, 90, 68];
+const BLUE: [number, number, number] = [45, 79, 214];
+export const INK: [number, number, number] = [17, 17, 17];
 
 // Hardware first, then machine learning, then the name.
 export const iconStages: Stage[] = [

@@ -13,9 +13,15 @@ export const skills: Skill[] = [
   // Languages (used in projects)
   { name: "Python", category: "language", level: "comfortable" },
   { name: "C++ (Arduino)", category: "language", level: "comfortable" },
+  { name: "SQL (MySQL)", category: "language", level: "comfortable" },
+  { name: "JavaScript / TypeScript", category: "language", level: "learning" },
 
   // Software & ML (used in projects)
   { name: "scikit-learn (Random Forest, Gradient Boosting)", category: "software", level: "comfortable" },
+  { name: "XGBoost, SHAP, model calibration", category: "software", level: "learning" },
+  { name: "Flask", category: "software", level: "comfortable" },
+  { name: "FastAPI + React", category: "software", level: "learning" },
+  { name: "GSAP", category: "software", level: "learning" },
   { name: "Streamlit", category: "software", level: "comfortable" },
   { name: "Google Gemini API", category: "software", level: "comfortable" },
 

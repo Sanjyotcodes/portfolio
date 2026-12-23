@@ -4,6 +4,7 @@ import { LiveLink } from "@/components/live-link";
 import type { Project, SmallBuild } from "@/data/types";
 
 export function LabView({
+  no,
   title,
   intro,
   projects,
@@ -13,6 +14,7 @@ export function LabView({
   smallBuilds = [],
   inProgress,
 }: {
+  no?: string;
   title: string;
   intro: string;
   projects: Project[];
@@ -25,7 +27,7 @@ export function LabView({
 }) {
   return (
     <main id="main-content" className="flex flex-col">
-      <PageHeader title={title} intro={intro} />
+      <PageHeader no={no} title={title} intro={intro} />
       <div className="px-4 pb-16 sm:px-6">
         <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_260px]">
           <div className="grid gap-4 sm:grid-cols-2">
@@ -34,7 +36,7 @@ export function LabView({
             ))}
           </div>
           {inventory.length > 0 && (
-            <aside className="self-start rounded-xl border border-border bg-bg-surface p-5 lg:sticky lg:top-20">
+            <aside className="self-start border border-border bg-bg-surface p-5 lg:sticky lg:top-20">
               <h2 className="text-sm font-semibold text-text-primary">{inventoryTitle}</h2>
               <ul className="mt-3 space-y-1.5 text-sm text-text-primary">
                 {inventory.map((item) => (

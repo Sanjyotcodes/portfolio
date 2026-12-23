@@ -35,7 +35,7 @@ export function ExpandDiagram({ sourceId, svgId, label }: { sourceId: string; sv
         onClose={() => {
           if (body.current) body.current.innerHTML = "";
         }}
-        className="m-auto max-h-[92vh] w-[min(96vw,1440px)] rounded-xl border border-border bg-bg-surface p-0 backdrop:bg-[#15202c]/60"
+        className="m-auto max-h-[92vh] w-[min(96vw,1440px)] border border-border bg-bg-surface p-0 backdrop:bg-[#15202c]/60"
       >
         <div className="flex justify-end border-b border-border px-3 py-2">
           <button

@@ -15,26 +15,25 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#eff2f5",
-          padding: 72,
-          color: "#15202c",
-          borderLeft: "16px solid #0e5c46",
+          background: "#f4f1ea",
+          padding: 64,
+          color: "#111111",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", fontSize: 30, color: "#546173" }}>
-          <div style={{ width: 16, height: 16, borderRadius: 8, background: "#0e5c46", marginRight: 16 }} />
-          sanjyot-deshpande-nine.vercel.app
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#57534c", borderBottom: "2px solid #111111", paddingBottom: 18 }}>
+          <span style={{ color: "#b8361d" }}>§ 1 · ENGINEERING PORTFOLIO</span>
+          <span>sanjyotdeshpande.vercel.app</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 92, fontWeight: 700, letterSpacing: -2 }}>
-            Sanjyot&nbsp;Deshpande
-          </div>
-          <div style={{ display: "flex", fontSize: 40, color: "#546173", marginTop: 20 }}>
-            Hardware by instinct. Software by intent.
+          <div style={{ display: "flex", fontSize: 112, fontWeight: 800, letterSpacing: -5, lineHeight: 0.95 }}>Sanjyot Deshpande</div>
+          <div style={{ display: "flex", fontSize: 40, color: "#57534c", marginTop: 26 }}>
+            Hardware by instinct.&nbsp;<span style={{ color: "#111111" }}>Software by intent.</span>
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 28, color: "#2453a6" }}>
-          Embedded systems, robotics, IoT and machine learning
+        <div style={{ display: "flex", gap: 18, fontSize: 24 }}>
+          <div style={{ display: "flex", background: "#0f3b2f", color: "#e3ece6", padding: "10px 18px" }}>HARDWARE · PCB</div>
+          <div style={{ display: "flex", background: "#111a28", color: "#e8edf7", padding: "10px 18px" }}>SOFTWARE · SYSTEMS</div>
+          <div style={{ display: "flex", color: "#57534c", padding: "10px 0" }}>ECE (AI/ML) · DES Pune University</div>
         </div>
       </div>
     ),

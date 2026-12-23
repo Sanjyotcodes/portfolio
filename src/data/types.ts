@@ -3,7 +3,10 @@
 // ============================================
 
 export type ProjectCategory = "hardware" | "software" | "hybrid";
-export type ProjectStatus = "complete" | "in-progress" | "planned";
+export type ProjectStatus = "complete" | "in-progress" | "planned" | "proposal";
+
+/** Line-art pictogram drawn on the project's chip / module on the home boards. */
+export type Pictogram = "sensor-array" | "vehicle" | "line-robot" | "mine-node" | "readiness" | "database" | "tap-card" | "planner";
 
 export interface Project {
   slug: string;
@@ -24,7 +27,14 @@ export interface Project {
   links: ProjectLink[];
   sections: ProjectSection[];
   debugLog?: DebugEntry[];
-  connections?: string[];
+  /** Pictogram drawn on the project's block on the boards. */
+  pictogram?: Pictogram;
+  /** Hardware project with a software half: drawn with a cable to the software board. */
+  bridge?: { label: string; detail: string };
+  /** One-line stack shown on the software board, e.g. "Flask · MySQL · Chart.js". */
+  stack?: string;
+  /** Where the work was done or what it was for, shown in the header. */
+  context?: string;
 }
 
 export interface HardwareSpec {
@@ -62,8 +72,6 @@ export interface ProjectSection {
   diagram?: DiagramRef;
   table?: DataTable;
   snippets?: CodeSnippet[];
-  /** Interactive widget rendered under the text (see components/demos). */
-  demo?: "football-rule";
 }
 
 export interface DiagramRef {

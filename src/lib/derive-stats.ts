@@ -1,4 +1,4 @@
-import { projects } from "@/data/projects";
+import { projects as allProjects } from "@/data/projects";
 import { skills } from "@/data/skills";
 import { confirmed } from "@/lib/content";
 
@@ -7,6 +7,8 @@ import { confirmed } from "@/lib/content";
  * The site deliberately shows no project counts: it presents selected work.
  */
 export function deriveStats() {
+  // Proposals list planned parts, not parts that were built, so they stay out.
+  const projects = allProjects.filter((p) => p.status !== "proposal");
   const boards = [...new Set(confirmed(projects.map((p) => p.hardware?.board ?? "")))].sort();
 
   const components = [

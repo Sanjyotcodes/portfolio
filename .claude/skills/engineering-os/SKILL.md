@@ -114,13 +114,12 @@ interface Skill {
 - Page loads in under 1 second
 - Print-friendly (CSS `@media print`)
 
-### Project Board (`/projects`, formerly Project Galaxy)
+### Two boards (`/` and `/projects`)
 
-- A PCB: each project is a chip (ref U1… by priority), copper traces join projects that share a field (`domains`)
-- Laptops: wide board, categories left to right (hardware · hybrid · software). Phones: the same board transposed into a tall portrait layout
-- Field toolbar filters; inspector under the board shows the selected chip, its fields and connected chips
-- Hover/focus lights a chip's traces; click opens the project. On touch: first tap selects, second tap opens
-- The Project index below uses the same refs as the chips
+- Hardware projects (category hardware / hybrid) are chips on the PCB, refs U1…; software projects are modules on the systems board, refs S1…
+- Every project is its own block with its own local circuit. Do NOT wire projects to each other. The only cable is SEACURE's real USB-serial link to predict.py (`bridge` in the data)
+- Wide layout (1300×700) on laptops, tall layout (600×2100) on phones; inspector docks to the bottom on phones; first tap selects, second opens
+- Software modules show a real screenshot thumbnail (public/images/boards); hardware chips show a silkscreen pictogram (`pictogram` in the data)
 
 ### Diagrams
 
@@ -216,4 +215,5 @@ Every commit must pass:
 - ❌ Skip `alt` text on images
 - ❌ Use animation without purpose
 - ❌ Ignore mobile layout
-- ❌ Add Three.js without clear justification
+- ❌ Load three.js outside the desktop hero (it is lazy-loaded there only)
+- ❌ Link projects to each other on the boards
